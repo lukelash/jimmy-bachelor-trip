@@ -61,6 +61,8 @@ export default function VenueMap({ selected, onSelect }: Props) {
       for (const layer of layers) {
         L.tileLayer(`${esri}/${layer}/MapServer/tile/{z}/{y}/{x}`, {
           maxZoom: 18,
+          // Fade the road overlay so it does not compete with the pins
+          opacity: layer.endsWith("World_Transportation") ? 0.35 : 1,
           attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics",
         }).addTo(map);
       }

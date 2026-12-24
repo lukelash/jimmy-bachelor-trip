@@ -41,6 +41,7 @@ export function ItineraryView() {
               >
                 <p className="font-semibold">{i + 1}. {activity.title}</p>
                 <p className="text-sm text-muted-foreground">{activity.venue}</p>
+                {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
               </button>
             </li>
           ))}

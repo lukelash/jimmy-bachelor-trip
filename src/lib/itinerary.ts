@@ -2,13 +2,14 @@
 export type Activity = {
   title: string;
   venue: string;
+  tagline?: string;
   address?: string;
   lat?: number;
   lng?: number;
 };
 
 export const activities: Activity[] = [
-  { title: "Brewery visit", venue: "Lakefront Brewery", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052 },
+  { title: "Brewery visit", venue: "Lakefront Brewery", tagline: "Brewery tour with drinks included", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052 },
   { title: "Skydiving", venue: "Skydive Midwest Skydiving Center", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566 },
   { title: "Clay shooting", venue: "Waukesha Gun Club", address: "N22W23170 Watertown Rd, Waukesha, WI 53188", lat: 43.0608, lng: -88.2086 },
   { title: "Paintball", venue: "Siege Paintball", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969 },

@@ -1,6 +1,6 @@
 # Jimmy's Bachelor Trip
 
-Live site: https://lukelash.github.io/Jimmy-Bachelor-Trip/
+Live site: https://lukelash.github.io/jimmy-bachelor-trip/
 
 ## Run locally
 

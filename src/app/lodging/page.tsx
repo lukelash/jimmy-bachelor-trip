@@ -3,7 +3,8 @@ import { Check, ExternalLink, House } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { lodging } from "@/lib/lodging";
+import { PhotoCarousel } from "@/components/photo-carousel";
+import { lodging, options } from "@/lib/lodging";
 
 export const metadata: Metadata = { title: "Lodging | Jimmy's Bachelor Trip" };
 
@@ -40,6 +41,22 @@ export default function LodgingPage() {
           )}
         </CardContent>
       </Card>
+      <h2 className="text-center font-serif text-2xl font-bold italic">Under consideration</h2>
+      {options.map((option) => (
+        <Card key={option.link} className="pt-0">
+          <PhotoCarousel name={option.name} photos={option.photos} />
+          <CardHeader>
+            <CardTitle className="text-2xl">{option.name}</CardTitle>
+            <CardDescription>{option.area} · {option.summary}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <a href={option.link} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
+              View on Airbnb
+              <ExternalLink aria-hidden />
+            </a>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }

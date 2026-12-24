@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import jimmyPhoto from "@/assets/jimmy.jpg";
 import kenzPhoto from "@/assets/kenz.jpg";
 
 // PLACEHOLDER questions and answers: replace with the real ones.
@@ -33,6 +34,7 @@ export const parties = {
     name: "Kenz's party",
     subject: "Kenz",
     answeredBy: "Jimmy",
+    answerPhoto: jimmyPhoto,
     questions: [
       { question: "What is Kenz's coffee order?", answer: "Iced vanilla latte" },
       { question: "What is Kenz's dream vacation?", answer: "Italy" },

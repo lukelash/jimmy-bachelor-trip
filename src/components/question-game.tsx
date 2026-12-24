@@ -106,7 +106,7 @@ function Game({ party }: { party: PartyKey }) {
                           <img
                             src={answerPhoto.src}
                             alt={answeredBy}
-                            className="size-28 rounded-full border-4 border-rose-400 object-cover"
+                            className="size-28 rounded-full border-4 border-rose-400 object-cover object-[center_30%]"
                           />
                         )}
                         <p className="text-xl">

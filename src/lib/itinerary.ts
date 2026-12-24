@@ -16,6 +16,7 @@ export const activities: Activity[] = [
   { title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166 },
   { title: "Go-karting", venue: "K1 Speed", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055 },
   { title: "WhirlyBall", venue: "WhirlyBall Brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11 },
+  { title: "Play pool", venue: "Romine's High Pockets", address: "6125 S 27th St, Milwaukee, WI 53221", lat: 42.9335, lng: -87.9515 },
   { title: "Weekend-long goon sesh", venue: "Milwaukee Police Department", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187 },
   { title: "Drinking, hot tubbing and grilling meat", venue: "Airbnb TBD" },
 ];

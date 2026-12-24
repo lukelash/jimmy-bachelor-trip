@@ -92,12 +92,12 @@ function Game({ party }: { party: PartyKey }) {
             {questions.map((item, i) => (
               // Off-screen slides are inert so keyboard focus stays on the visible one
               <CarouselItem key={item.question} inert={i !== current}>
-                <Card className="h-full min-h-72 justify-between border-2 border-rose-400 bg-white/90 text-center text-rose-950 dark:bg-rose-950/90 dark:text-rose-50">
+                <Card className="h-full border-2 border-rose-400 bg-white/90 text-center text-rose-950 dark:bg-rose-950/90 dark:text-rose-50">
                   <Heart aria-hidden className="mx-auto size-8 fill-rose-500 text-rose-500" />
                   <CardHeader>
                     <CardTitle className="font-serif text-2xl">{item.question}</CardTitle>
                   </CardHeader>
-                  <CardContent aria-live="polite">
+                  <CardContent aria-live="polite" className="flex min-h-56 flex-1 flex-col items-center justify-center">
                     {revealed.includes(i) ? (
                       <div className="flex flex-col items-center gap-2">
                         {answerPhoto && (

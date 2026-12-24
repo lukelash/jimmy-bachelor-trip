@@ -64,7 +64,9 @@ export function QuestionGame() {
 }
 
 function Game({ party }: { party: PartyKey }) {
-  const { subject, answeredBy, questions } = parties[party];
+  const selectedParty = parties[party];
+  const { subject, answeredBy, questions } = selectedParty;
+  const answerPhoto = "answerPhoto" in selectedParty ? selectedParty.answerPhoto : undefined;
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [revealed, setRevealed] = useState<number[]>([]);
@@ -97,10 +99,21 @@ function Game({ party }: { party: PartyKey }) {
                   </CardHeader>
                   <CardContent aria-live="polite">
                     {revealed.includes(i) ? (
-                      <p className="text-xl">
-                        <span className="block text-sm text-rose-600 dark:text-rose-300">{answeredBy} says</span>
-                        {item.answer}
-                      </p>
+                      <div className="flex flex-col items-center gap-2">
+                        {answerPhoto && (
+                          // Plain img: the static export has no image optimization server
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={answerPhoto.src}
+                            alt={answeredBy}
+                            className="size-28 rounded-full border-4 border-rose-400 object-cover"
+                          />
+                        )}
+                        <p className="text-xl">
+                          <span className="block text-sm text-rose-600 dark:text-rose-300">{answeredBy} says</span>
+                          {item.answer}
+                        </p>
+                      </div>
                     ) : (
                       <Button className={loveButton} onClick={() => setRevealed((r) => [...r, i])}>Show answer</Button>
                     )}

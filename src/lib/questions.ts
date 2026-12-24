@@ -1,9 +1,21 @@
+import type { StaticImageData } from "next/image";
+import kenzPhoto from "@/assets/kenz.jpg";
+
 // PLACEHOLDER questions and answers: replace with the real ones.
+// answerPhoto is the picture of whoever is answering, shown with each answer.
+type Party = {
+  name: string;
+  subject: string;
+  answeredBy: string;
+  answerPhoto?: StaticImageData;
+  questions: { question: string; answer: string }[];
+};
 export const parties = {
   jimmy: {
     name: "Jimmy's party",
     subject: "Jimmy",
     answeredBy: "Kenz",
+    answerPhoto: kenzPhoto,
     questions: [
       { question: "What is Jimmy's go-to drink order?", answer: "An old fashioned" },
       { question: "What was Jimmy's first job?", answer: "Lifeguard" },
@@ -34,6 +46,6 @@ export const parties = {
       { question: "How long does Kenz take to get ready?", answer: "An hour, at least" },
     ],
   },
-};
+} satisfies Record<string, Party>;
 
 export type PartyKey = keyof typeof parties;

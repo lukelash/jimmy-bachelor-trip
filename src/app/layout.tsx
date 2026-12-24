@@ -26,10 +26,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <header className="flex h-14 shrink-0 items-center gap-4 border-b px-4">
             <Link href="/" className="font-semibold">Bachelor Trip</Link>
-            <nav className="flex gap-4 text-sm text-muted-foreground">
-              <Link href="/itinerary" className="hover:text-foreground">Itinerary</Link>
-              <Link href="/questions" className="hover:text-foreground">Questions</Link>
-            </nav>
             <div className="ml-auto"><ThemeToggle /></div>
           </header>
           <main className="flex flex-1 flex-col">{children}</main>

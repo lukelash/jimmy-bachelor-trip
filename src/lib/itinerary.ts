@@ -1,4 +1,4 @@
-// lat/lng place the map pins; address is used by the map shown without an API key.
+// lat/lng place the map pins.
 export type Activity = {
   title: string;
   venue: string;

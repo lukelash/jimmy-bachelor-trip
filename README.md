@@ -14,10 +14,6 @@ Live site: https://lukelash.github.io/Jimmy-Bachelor-Trip/
 
 Pushing to `main` publishes the site.
 
-## Google Maps pins
+## Map
 
-Set a repository variable named `GOOGLE_MAPS_API_KEY` to a Maps JavaScript API key, then re-run the deploy workflow.
-For local development, put `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=...` in `.env.local`.
-Without a key, the map shows only the selected venue.
-
-The key is visible in the published site, so restrict it to the site's address and to the Maps JavaScript API.
+The map uses [Leaflet](https://leafletjs.com) with Esri satellite imagery. No API key is needed.

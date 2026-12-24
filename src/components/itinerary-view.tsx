@@ -14,9 +14,9 @@ export function ItineraryView() {
   const venue = selected === null ? null : activities[selected];
 
   return (
-    // Side by side on wide screens, stacked on phones
-    <div className="grid flex-1 md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2">
-      <section className="overflow-y-auto p-4">
+    // Side by side on wide screens; on phones the map stays pinned above the list
+    <div className="grid flex-1 content-start md:content-stretch md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2">
+      <section className="p-4 md:overflow-y-auto">
         <h1 className="mb-4 text-2xl font-bold">Itinerary</h1>
         <ol className="space-y-3">
           {activities.map((activity, i) => (
@@ -38,7 +38,10 @@ export function ItineraryView() {
           ))}
         </ol>
       </section>
-      <section className="h-[60dvh] md:h-full" aria-label="Map of Milwaukee">
+      <section
+        className="sticky top-0 z-10 order-first h-[40dvh] border-b bg-background md:static md:order-none md:h-full md:border-b-0"
+        aria-label="Map of Milwaukee"
+      >
         {apiKey ? (
           <APIProvider apiKey={apiKey}>
             <Map

@@ -15,6 +15,11 @@ const layers = [
 
 const pinSize = 28;
 
+// Venues with a location, keeping each one's number from the itinerary list
+const pinned = activities.flatMap(({ venue, lat, lng }, index) =>
+  lat === undefined || lng === undefined ? [] : [{ venue, lat, lng, index }],
+);
+
 // Nudges pins that would overlap at this zoom level apart, so every number stays readable.
 // Returns each pin's shift in pixels from its true position.
 function spread(points: { x: number; y: number }[]) {
@@ -80,22 +85,22 @@ export default function VenueMap({ selected, onSelect }: Props) {
     const pin = (i: number, x = 0, y = 0) =>
       L.divIcon({
         className: "venue-pin",
-        html: `<span>${i + 1}</span>`,
+        html: `<span>${pinned[i].index + 1}</span>`,
         iconSize: [pinSize, pinSize],
         iconAnchor: [pinSize / 2 - x, pinSize / 2 - y],
       });
-    markers.current = activities.map((activity, i) =>
-      L.marker([activity.lat, activity.lng], {
-        title: activity.venue,
+    markers.current = pinned.map(({ venue, lat, lng, index }, i) =>
+      L.marker([lat, lng], {
+        title: venue,
         icon: pin(i),
       })
-        .bindTooltip(activity.venue, { direction: "top", offset: [0, -14] })
-        .on("click", () => onSelect(i))
+        .bindTooltip(venue, { direction: "top", offset: [0, -14] })
+        .on("click", () => onSelect(index))
         .addTo(map),
     );
     const arrange = () => {
       const zoom = map.getZoom();
-      const shifts = spread(activities.map((a) => map.project([a.lat, a.lng], zoom)));
+      const shifts = spread(pinned.map((p) => map.project([p.lat, p.lng], zoom)));
       markers.current.forEach((marker, i) => {
         const selectedPin = marker.getElement()?.classList.contains("is-selected");
         marker.setIcon(pin(i, shifts[i].x, shifts[i].y));
@@ -114,16 +119,18 @@ export default function VenueMap({ selected, onSelect }: Props) {
     const { L, map } = leaflet;
     const show = () => {
       map.invalidateSize();
-      if (selected === null) {
-        map.fitBounds(L.latLngBounds(activities.map((a) => [a.lat, a.lng])), { padding: [30, 30] });
+      const target = pinned.find((p) => p.index === selected);
+      if (target) {
+        map.setView([target.lat, target.lng], 16);
       } else {
-        const { lat, lng } = activities[selected];
-        map.setView([lat, lng], 16);
+        // "All venues", or a venue with no pin
+        map.fitBounds(L.latLngBounds(pinned.map((p) => [p.lat, p.lng])), { padding: [30, 30] });
       }
     };
     markers.current.forEach((marker, i) => {
-      marker.setZIndexOffset(i === selected ? 1000 : 0);
-      marker.getElement()?.classList.toggle("is-selected", i === selected);
+      const isSelected = pinned[i].index === selected;
+      marker.setZIndexOffset(isSelected ? 1000 : 0);
+      marker.getElement()?.classList.toggle("is-selected", isSelected);
     });
     // Also runs once right away, and again if the map area changes size
     const observer = new ResizeObserver(show);

@@ -60,10 +60,10 @@ export function QuestionGame() {
     );
   }
 
-  return <Game party={party} onBack={() => setParty(null)} />;
+  return <Game party={party} />;
 }
 
-function Game({ party, onBack }: { party: PartyKey; onBack: () => void }) {
+function Game({ party }: { party: PartyKey }) {
   const { subject, answeredBy, questions } = parties[party];
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
@@ -113,7 +113,6 @@ function Game({ party, onBack }: { party: PartyKey; onBack: () => void }) {
           <CarouselNext />
         </Carousel>
       </div>
-      <Button variant="ghost" onClick={onBack}>Switch party</Button>
     </LoveBackdrop>
   );
 }

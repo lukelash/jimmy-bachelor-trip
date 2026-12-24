@@ -21,10 +21,14 @@ export function ItineraryView() {
               type="button"
               onClick={() => setSelected(null)}
               aria-pressed={selected === null}
-              className={cn(card, selected === null && "border-primary bg-muted")}
+              className={cn(
+                card,
+                "border-emerald-600 bg-emerald-700 text-white hover:bg-emerald-600",
+                selected === null && "ring-2 ring-emerald-400",
+              )}
             >
               <p className="font-semibold">All venues</p>
-              <p className="text-sm text-muted-foreground">See every pin on the map</p>
+              <p className="text-sm text-emerald-100">See every pin on the map</p>
             </button>
           </li>
           {activities.map((activity, i) => (

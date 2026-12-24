@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static HTML export for GitHub Pages
+  output: "export",
+  // Set by the deploy workflow to "/<repo-name>"; empty for local development
+  basePath: process.env.PAGES_BASE_PATH || "",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {

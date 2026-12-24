@@ -1,0 +1,77 @@
+"use client";
+
+import { useState } from "react";
+import { AdvancedMarker, APIProvider, Map, Pin } from "@vis.gl/react-google-maps";
+import { Badge } from "@/components/ui/badge";
+import { activities } from "@/lib/itinerary";
+import { cn } from "@/lib/utils";
+
+const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+const milwaukee = { lat: 43.04, lng: -87.92 };
+
+export function ItineraryView() {
+  const [selected, setSelected] = useState<number | null>(null);
+  const venue = selected === null ? null : activities[selected];
+
+  return (
+    // Side by side on wide screens, stacked on phones
+    <div className="grid flex-1 md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2">
+      <section className="overflow-y-auto p-4">
+        <h1 className="mb-4 text-2xl font-bold">Itinerary</h1>
+        <ol className="space-y-3">
+          {activities.map((activity, i) => (
+            <li key={activity.title}>
+              <button
+                type="button"
+                onClick={() => setSelected(i)}
+                aria-pressed={selected === i}
+                className={cn(
+                  "w-full rounded-xl border bg-card p-4 text-left transition-colors hover:bg-muted",
+                  selected === i && "border-primary bg-muted",
+                )}
+              >
+                <Badge variant="secondary">{activity.day} · {activity.time}</Badge>
+                <p className="mt-2 font-semibold">{i + 1}. {activity.title}</p>
+                <p className="text-sm text-muted-foreground">{activity.venue}</p>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="h-[60dvh] md:h-full" aria-label="Map of Milwaukee">
+        {apiKey ? (
+          <APIProvider apiKey={apiKey}>
+            <Map
+              mapId="DEMO_MAP_ID"
+              mapTypeId="hybrid"
+              defaultCenter={milwaukee}
+              defaultZoom={12}
+              gestureHandling="greedy"
+            >
+              {activities.map((activity, i) => (
+                <AdvancedMarker
+                  key={activity.title}
+                  position={{ lat: activity.lat, lng: activity.lng }}
+                  title={activity.venue}
+                  onClick={() => setSelected(i)}
+                  zIndex={selected === i ? 1 : 0}
+                >
+                  <Pin glyphText={String(i + 1)} scale={selected === i ? 1.5 : 1} />
+                </AdvancedMarker>
+              ))}
+            </Map>
+          </APIProvider>
+        ) : (
+          // Without an API key: a basic embedded map that shows one venue at a time
+          <iframe
+            title="Satellite map of Milwaukee"
+            className="h-full w-full border-0"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(
+              venue ? `${venue.venue}, Milwaukee, WI` : "Milwaukee, WI",
+            )}&t=k&z=${venue ? 16 : 12}&output=embed`}
+          />
+        )}
+      </section>
+    </div>
+  );
+}

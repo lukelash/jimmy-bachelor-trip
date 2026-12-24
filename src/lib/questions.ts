@@ -10,6 +10,11 @@ export const parties = {
       { question: "Which food would Jimmy eat every day if he could?", answer: "Tacos" },
       { question: "What is Jimmy most likely to lose on a night out?", answer: "His phone" },
       { question: "Where did Jimmy and Kenz have their first date?", answer: "A coffee shop" },
+      { question: "What is Jimmy's hidden talent?", answer: "Juggling" },
+      { question: "Which sports team would Jimmy defend to the death?", answer: "The Cubs" },
+      { question: "What is Jimmy's go-to karaoke song?", answer: "Mr. Brightside" },
+      { question: "What is Jimmy most afraid of?", answer: "Spiders" },
+      { question: "What chore does Jimmy always avoid?", answer: "Folding laundry" },
     ],
   },
   kenz: {
@@ -22,6 +27,11 @@ export const parties = {
       { question: "Which show has Kenz rewatched the most?", answer: "The Office" },
       { question: "What is Kenz's biggest pet peeve?", answer: "Loud chewing" },
       { question: "Who said \"I love you\" first?", answer: "Jimmy" },
+      { question: "What is Kenz's go-to karaoke song?", answer: "Dancing Queen" },
+      { question: "What is Kenz's favorite takeout order?", answer: "Sushi" },
+      { question: "What is Kenz most afraid of?", answer: "Deep water" },
+      { question: "What would Kenz buy first if she won the lottery?", answer: "A lake house" },
+      { question: "How long does Kenz take to get ready?", answer: "An hour, at least" },
     ],
   },
 };

@@ -1,18 +1,18 @@
-// PLACEHOLDER itinerary: replace with the real venues.
-// lat/lng place the map pins (right-click a spot in Google Maps to copy them).
+// lat/lng place the map pins; address is used by the map shown without an API key.
 export type Activity = {
-  day: string;
-  time: string;
   title: string;
   venue: string;
+  address: string;
   lat: number;
   lng: number;
 };
 
 export const activities: Activity[] = [
-  { day: "Friday", time: "6:00 PM", title: "Kickoff dinner", venue: "Milwaukee Public Market", lat: 43.0350, lng: -87.9092 },
-  { day: "Saturday", time: "11:00 AM", title: "Brewery tour", venue: "Lakefront Brewery", lat: 43.0546, lng: -87.9050 },
-  { day: "Saturday", time: "2:00 PM", title: "Beach games", venue: "Bradford Beach", lat: 43.0622, lng: -87.8720 },
-  { day: "Saturday", time: "7:00 PM", title: "Ball game", venue: "American Family Field", lat: 43.0280, lng: -87.9712 },
-  { day: "Sunday", time: "10:00 AM", title: "Museum visit", venue: "Harley-Davidson Museum", lat: 43.0319, lng: -87.9165 },
+  { title: "Brewery visit", venue: "Lakefront Brewery", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052 },
+  { title: "Skydiving", venue: "Skydive Midwest Skydiving Center", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566 },
+  { title: "Clay shooting", venue: "Waukesha Gun Club", address: "N22W23170 Watertown Rd, Waukesha, WI 53188", lat: 43.0608, lng: -88.2086 },
+  { title: "Paintball", venue: "Siege Paintball", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969 },
+  { title: "Indoor wiffle ball", venue: "Broken Bat Brewing Co.", address: "135 E Pittsburgh Ave, Milwaukee, WI 53204", lat: 43.0291, lng: -87.91 },
+  { title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166 },
+  { title: "Go-karting", venue: "K1 Speed", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055 },
 ];

@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { AdvancedMarker, APIProvider, Map, Pin } from "@vis.gl/react-google-maps";
-import { Badge } from "@/components/ui/badge";
 import { activities } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
 const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-const milwaukee = { lat: 43.04, lng: -87.92 };
+// Starting view that fits every venue
+const bounds = {
+  north: Math.max(...activities.map((a) => a.lat)),
+  south: Math.min(...activities.map((a) => a.lat)),
+  east: Math.max(...activities.map((a) => a.lng)),
+  west: Math.min(...activities.map((a) => a.lng)),
+  padding: 40,
+};
 
 export function ItineraryView() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -30,8 +36,7 @@ export function ItineraryView() {
                   selected === i && "border-primary bg-muted",
                 )}
               >
-                <Badge variant="secondary">{activity.day} · {activity.time}</Badge>
-                <p className="mt-2 font-semibold">{i + 1}. {activity.title}</p>
+                <p className="font-semibold">{i + 1}. {activity.title}</p>
                 <p className="text-sm text-muted-foreground">{activity.venue}</p>
               </button>
             </li>
@@ -47,8 +52,7 @@ export function ItineraryView() {
             <Map
               mapId="DEMO_MAP_ID"
               mapTypeId="hybrid"
-              defaultCenter={milwaukee}
-              defaultZoom={12}
+              defaultBounds={bounds}
               gestureHandling="greedy"
             >
               {activities.map((activity, i) => (
@@ -70,7 +74,7 @@ export function ItineraryView() {
             title="Satellite map of Milwaukee"
             className="h-full w-full border-0"
             src={`https://maps.google.com/maps?q=${encodeURIComponent(
-              venue ? `${venue.venue}, Milwaukee, WI` : "Milwaukee, WI",
+              venue ? venue.address : "Milwaukee, WI",
             )}&t=k&z=${venue ? 16 : 12}&output=embed`}
           />
         )}

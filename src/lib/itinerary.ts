@@ -15,4 +15,5 @@ export const activities: Activity[] = [
   { title: "Indoor wiffle ball", venue: "Broken Bat Brewing Co.", address: "135 E Pittsburgh Ave, Milwaukee, WI 53204", lat: 43.0291, lng: -87.91 },
   { title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166 },
   { title: "Go-karting", venue: "K1 Speed", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055 },
+  { title: "WhirlyBall", venue: "WhirlyBall Brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11 },
 ];

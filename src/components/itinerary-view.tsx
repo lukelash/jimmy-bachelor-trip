@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ExternalLink } from "lucide-react";
 import VenueMap from "@/components/venue-map";
 import { activities } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
@@ -32,17 +33,30 @@ export function ItineraryView() {
             </button>
           </li>
           {activities.map((activity, i) => (
-            <li key={activity.title}>
+            <li key={activity.title} className={cn(card, "relative", selected === i && "border-primary bg-muted")}>
+              {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"
                 onClick={() => setSelected(i)}
                 aria-pressed={selected === i}
-                className={cn(card, selected === i && "border-primary bg-muted")}
-              >
-                <p className="font-semibold">{i + 1}. {activity.title}</p>
-                <p className="text-sm text-muted-foreground">{activity.venue}</p>
-                {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
-              </button>
+                aria-label={`Show ${activity.venue} on the map`}
+                className="absolute inset-0 rounded-xl"
+              />
+              <p className="font-semibold">{i + 1}. {activity.title}</p>
+              <p className="text-sm text-muted-foreground">{activity.venue}</p>
+              {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
+              {activity.link && (
+                <a
+                  href={activity.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative mt-2 inline-flex items-center gap-1 py-1 text-sm underline underline-offset-4"
+                >
+                  {activity.link.includes("google.com/maps") ? "View on Google Maps" : "Visit website"}
+                  <ExternalLink className="size-3.5" aria-hidden />
+                  <span className="sr-only">for {activity.venue}</span>
+                </a>
+              )}
             </li>
           ))}
         </ol>

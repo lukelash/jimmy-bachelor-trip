@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -13,21 +14,49 @@ import {
 } from "@/components/ui/carousel";
 import { parties, type PartyKey } from "@/lib/questions";
 
+const loveButton = "rounded-full bg-rose-600 text-white hover:bg-rose-500";
+
+// Pink backdrop with hearts drifting upward
+function LoveBackdrop({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative isolate flex flex-1 flex-col items-center justify-center gap-6 overflow-hidden bg-gradient-to-br from-pink-100 via-rose-200 to-fuchsia-200 p-6 text-center text-rose-950 dark:from-rose-950 dark:via-pink-950 dark:to-fuchsia-950 dark:text-rose-50">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        {Array.from({ length: 14 }, (_, i) => (
+          <Heart
+            key={i}
+            className="floating-heart absolute fill-current text-rose-500/30"
+            style={{
+              left: `${(i * 37 + 5) % 95}%`,
+              width: 18 + ((i * 13) % 30),
+              height: 18 + ((i * 13) % 30),
+              animationDuration: `${9 + ((i * 5) % 9)}s`,
+              animationDelay: `-${(i * 7) % 17}s`,
+            }}
+          />
+        ))}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export function QuestionGame() {
   const [party, setParty] = useState<PartyKey | null>(null);
 
   if (!party) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
-        <h1 className="text-3xl font-bold">Whose party is this?</h1>
+      <LoveBackdrop>
+        <Heart aria-hidden className="size-16 animate-pulse fill-rose-500 text-rose-500 motion-reduce:animate-none" />
+        <h1 className="font-serif text-4xl font-bold italic">Whose party is this?</h1>
         <div className="flex flex-col gap-3 sm:flex-row">
           {(Object.keys(parties) as PartyKey[]).map((key) => (
-            <Button key={key} size="lg" className="h-16 px-10 text-lg" onClick={() => setParty(key)}>
+            <Button key={key} size="lg" className={`h-16 px-10 text-lg ${loveButton}`} onClick={() => setParty(key)}>
+              <Heart aria-hidden className="fill-current" />
               {parties[key].name}
             </Button>
           ))}
         </div>
-      </div>
+      </LoveBackdrop>
     );
   }
 
@@ -50,9 +79,9 @@ function Game({ party, onBack }: { party: PartyKey; onBack: () => void }) {
   }, [api]);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
-      <h1 className="text-center text-3xl font-bold">How well do you know {subject}?</h1>
-      <p className="text-sm text-muted-foreground">
+    <LoveBackdrop>
+      <h1 className="font-serif text-3xl font-bold italic">How well do you know {subject}?</h1>
+      <p className="text-sm font-medium">
         Question {current + 1} of {questions.length}
       </p>
       <div className="w-full max-w-xl px-12">
@@ -61,18 +90,19 @@ function Game({ party, onBack }: { party: PartyKey; onBack: () => void }) {
             {questions.map((item, i) => (
               // Off-screen slides are inert so keyboard focus stays on the visible one
               <CarouselItem key={item.question} inert={i !== current}>
-                <Card className="h-full min-h-72 justify-between text-center">
+                <Card className="h-full min-h-72 justify-between border-2 border-rose-400 bg-white/90 text-center text-rose-950 dark:bg-rose-950/90 dark:text-rose-50">
+                  <Heart aria-hidden className="mx-auto size-8 fill-rose-500 text-rose-500" />
                   <CardHeader>
-                    <CardTitle className="text-2xl">{item.question}</CardTitle>
+                    <CardTitle className="font-serif text-2xl">{item.question}</CardTitle>
                   </CardHeader>
                   <CardContent aria-live="polite">
                     {revealed.includes(i) ? (
                       <p className="text-xl">
-                        <span className="block text-sm text-muted-foreground">{answeredBy} says</span>
+                        <span className="block text-sm text-rose-600 dark:text-rose-300">{answeredBy} says</span>
                         {item.answer}
                       </p>
                     ) : (
-                      <Button onClick={() => setRevealed((r) => [...r, i])}>Show answer</Button>
+                      <Button className={loveButton} onClick={() => setRevealed((r) => [...r, i])}>Show answer</Button>
                     )}
                   </CardContent>
                 </Card>
@@ -84,6 +114,6 @@ function Game({ party, onBack }: { party: PartyKey; onBack: () => void }) {
         </Carousel>
       </div>
       <Button variant="ghost" onClick={onBack}>Switch party</Button>
-    </div>
+    </LoveBackdrop>
   );
 }

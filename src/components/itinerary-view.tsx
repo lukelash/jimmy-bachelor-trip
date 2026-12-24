@@ -12,7 +12,7 @@ export function ItineraryView() {
 
   return (
     // Side by side on wide screens; on phones the map stays pinned above the list
-    <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2 md:content-stretch">
+    <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-[1fr_2fr] md:content-stretch">
       <section className="p-4 md:overflow-y-auto">
         <h1 className="mb-4 text-2xl font-bold">Itinerary</h1>
         <ol className="space-y-3">

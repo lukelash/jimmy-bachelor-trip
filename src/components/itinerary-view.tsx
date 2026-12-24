@@ -1,12 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { Beer, ExternalLink } from "lucide-react";
 import VenueMap from "@/components/venue-map";
 import { activities } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
-const card = "w-full rounded-xl border bg-card p-4 text-left transition-colors hover:bg-muted";
+const card =
+  "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
+const chosen = "border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-stone-800";
+
+// Bubbles rising behind the list, like a glass of beer
+function Bubbles() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      {Array.from({ length: 18 }, (_, i) => (
+        <span
+          key={i}
+          className="bubble absolute rounded-full border border-white/70 bg-white/30 dark:border-amber-200/40 dark:bg-amber-200/10"
+          style={{
+            left: `${(i * 29 + 3) % 97}%`,
+            width: 6 + ((i * 11) % 18),
+            height: 6 + ((i * 11) % 18),
+            animationDuration: `${7 + ((i * 3) % 8)}s`,
+            animationDelay: `-${(i * 5) % 13}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 export function ItineraryView() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -14,8 +37,13 @@ export function ItineraryView() {
   return (
     // Side by side on wide screens; on phones the map stays pinned above the list
     <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-[1fr_2fr] md:content-stretch">
-      <section className="p-4 md:overflow-y-auto">
-        <h1 className="mb-4 text-2xl font-bold">Itinerary</h1>
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 text-stone-900 dark:from-amber-950 dark:via-amber-900 dark:to-stone-950 dark:text-amber-50">
+        <Bubbles />
+        <div className="p-4 md:h-full md:overflow-y-auto">
+        <h1 className="mb-4 flex items-center gap-2 font-serif text-3xl font-bold italic">
+          <Beer aria-hidden className="size-8" />
+          Itinerary
+        </h1>
         <ol className="space-y-3">
           <li>
             <button
@@ -24,16 +52,16 @@ export function ItineraryView() {
               aria-pressed={selected === null}
               className={cn(
                 card,
-                "border-emerald-600 bg-emerald-700 text-white hover:bg-emerald-600",
-                selected === null && "ring-2 ring-emerald-400",
+                "border-amber-950 bg-amber-900 text-amber-50 hover:bg-amber-800 dark:border-amber-300 dark:bg-amber-500 dark:text-stone-950 dark:hover:bg-amber-400",
+                selected === null && "ring-2 ring-white dark:ring-amber-200",
               )}
             >
-              <p className="font-semibold">All venues</p>
-              <p className="text-sm text-emerald-100">See every pin on the map</p>
+              <p className="font-serif text-lg font-semibold">All venues</p>
+              <p className="text-sm opacity-90">See every pin on the map</p>
             </button>
           </li>
           {activities.map((activity, i) => (
-            <li key={activity.title} className={cn(card, "relative", selected === i && "border-primary bg-muted")}>
+            <li key={activity.title} className={cn(card, "relative", selected === i && chosen)}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"
@@ -42,8 +70,8 @@ export function ItineraryView() {
                 aria-label={`Show ${activity.venue} on the map`}
                 className="absolute inset-0 rounded-xl"
               />
-              <p className="font-semibold">{i + 1}. {activity.title}</p>
-              <p className="text-sm text-muted-foreground">{activity.venue}</p>
+              <p className="font-serif text-lg font-semibold">{i + 1}. {activity.title}</p>
+              <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
               {activity.link && (
                 <a
@@ -60,6 +88,7 @@ export function ItineraryView() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
       {/* "isolate" keeps the map's internal layers from covering the rest of the page */}
       <section

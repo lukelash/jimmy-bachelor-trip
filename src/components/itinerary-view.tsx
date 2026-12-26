@@ -36,7 +36,7 @@ export function ItineraryView() {
 
   return (
     // Side by side on wide screens; on phones the map stays pinned above the list
-    <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-[1fr_2fr] md:content-stretch">
+    <div className="grid flex-1 content-start md:h-dvh md:flex-none md:grid-cols-[1fr_2fr] md:content-stretch">
       <section className="relative isolate overflow-hidden bg-gradient-to-b from-amber-200 via-amber-400 to-amber-600 text-stone-900 dark:from-amber-950 dark:via-amber-900 dark:to-stone-950 dark:text-amber-50">
         <Bubbles />
         <div className="p-4 md:h-full md:overflow-y-auto">

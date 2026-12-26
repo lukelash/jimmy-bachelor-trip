@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 import { ThemeProvider } from "next-themes";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
@@ -25,7 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <header className="flex h-14 shrink-0 items-center gap-4 border-b px-4">
-            <Link href="/" className="font-semibold">Bachelor Trip</Link>
             <div className="ml-auto"><ThemeToggle /></div>
           </header>
           <main className="flex flex-1 flex-col">{children}</main>

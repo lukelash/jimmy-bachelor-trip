@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Beer, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import VenueMap from "@/components/venue-map";
@@ -21,6 +21,13 @@ const pins = activities.flatMap(({ venue, lat, lng, stay }, index) =>
 const card =
   "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
 const chosen = "border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-stone-800";
+
+// Shown under each day's heading
+const meals: Record<string, string> = {
+  Friday: "Dinner first",
+  Saturday: "Breakfast, lunch and dinner in between",
+  Sunday: "Breakfast and lunch before heading home",
+};
 
 // Bubbles rising behind the list, like a glass of beer
 function Bubbles() {
@@ -73,7 +80,14 @@ export function ItineraryView() {
             </button>
           </li>
           {activities.map((activity, i) => (
-            <li key={activity.title} className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>
+            <Fragment key={activity.title}>
+            {activity.day && activity.day !== activities[i - 1]?.day && (
+              <li className="pt-3">
+                <h2 className="font-serif text-2xl font-bold italic">{activity.day}</h2>
+                {meals[activity.day] && <p className="text-sm">{meals[activity.day]}</p>}
+              </li>
+            )}
+            <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"
@@ -109,6 +123,7 @@ export function ItineraryView() {
                 </a>
               )}
             </li>
+            </Fragment>
           ))}
         </ol>
         </div>

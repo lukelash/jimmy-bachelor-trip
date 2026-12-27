@@ -4,6 +4,8 @@ export type Activity = {
   // Set to true once it is reserved
   booked: boolean;
   stay?: boolean;
+  // Heading the card sits under. Keep cards with the same day next to each other.
+  day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities";
   title: string;
   venue: string;
   tagline?: string;
@@ -15,14 +17,15 @@ export type Activity = {
 
 export const activities: Activity[] = [
   { stay: true, title: "Airbnb", venue: "Bay View Craftsman", tagline: "Placeholder until we book. Location is approximate.", link: "https://www.airbnb.com/rooms/1500380245855255920", lat: 42.98795, lng: -87.88425, booked: false },
-  { title: "Brewery visit", venue: "Lakefront Brewery", link: "https://lakefrontbrewery.com", tagline: "Brewery tour with some drinks included", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052, booked: false },
-  { title: "Skydiving", venue: "Skydive Midwest Skydiving Center", link: "https://skydivemidwest.com", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566, booked: false },
-  { title: "Clay shooting", venue: "Waukesha Gun Club", link: "https://www.waukeshagunclub.org", address: "N22W23170 Watertown Rd, Waukesha, WI 53188", lat: 43.0608, lng: -88.2086, booked: false },
-  { title: "Paintball", venue: "Siege Paintball", link: "https://siegepb.com", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969, booked: false },
-  { title: "Indoor wiffle ball", venue: "Broken Bat Brewing Co.", link: "https://brokenbatbrewery.com", address: "135 E Pittsburgh Ave, Milwaukee, WI 53204", lat: 43.0291, lng: -87.91, booked: false },
-  { title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", link: "https://saintpatricksparade.org/parade-route", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166, booked: false },
-  { title: "Go-karting", venue: "K1 Speed", link: "https://www.k1speed.com/milwaukee-location.html", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055, booked: false },
-  { title: "WhirlyBall", venue: "WhirlyBall Brookfield", link: "https://www.whirlyball.com/brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11, booked: false },
-  { title: "Play pool", venue: "Romine's High Pockets", link: "https://www.google.com/maps/search/?api=1&query=Romine%27s+High+Pockets+6125+S+27th+St", address: "6125 S 27th St, Milwaukee, WI 53221", lat: 42.9335, lng: -87.9515, booked: false },
-  { title: "Weekend-long goon sesh", venue: "Milwaukee Police Department", link: "https://city.milwaukee.gov/police", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187, booked: false },
+  { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
+  { day: "Saturday", title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", link: "https://saintpatricksparade.org/parade-route", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166, booked: false },
+  { day: "Saturday", title: "Brewery visit", venue: "Lakefront Brewery", link: "https://lakefrontbrewery.com", tagline: "Brewery tour with some drinks included", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052, booked: false },
+  { day: "Saturday", title: "Indoor wiffle ball", venue: "Broken Bat Brewing Co.", link: "https://brokenbatbrewery.com", address: "135 E Pittsburgh Ave, Milwaukee, WI 53204", lat: 43.0291, lng: -87.91, booked: false },
+  { day: "Saturday", title: "Play pool", venue: "Romine's High Pockets", link: "https://www.google.com/maps/search/?api=1&query=Romine%27s+High+Pockets+6125+S+27th+St", address: "6125 S 27th St, Milwaukee, WI 53221", lat: 42.9335, lng: -87.9515, booked: false },
+  { day: "Sunday", title: "WhirlyBall", venue: "WhirlyBall Brookfield", link: "https://www.whirlyball.com/brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11, booked: false },
+  { day: "Sunday", title: "Clay shooting", venue: "Waukesha Gun Club", link: "https://www.waukeshagunclub.org", address: "N22W23170 Watertown Rd, Waukesha, WI 53188", lat: 43.0608, lng: -88.2086, booked: false },
+  { day: "All weekend", title: "Weekend-long goon sesh", venue: "Milwaukee Police Department", link: "https://city.milwaukee.gov/police", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187, booked: false },
+  { day: "Extra activities", title: "Skydiving", venue: "Skydive Midwest Skydiving Center", link: "https://skydivemidwest.com", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566, booked: false },
+  { day: "Extra activities", title: "Paintball", venue: "Siege Paintball", link: "https://siegepb.com", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969, booked: false },
+  { day: "Extra activities", title: "Go-karting", venue: "K1 Speed", link: "https://www.k1speed.com/milwaukee-location.html", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055, booked: false },
 ];

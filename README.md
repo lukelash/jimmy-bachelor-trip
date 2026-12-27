@@ -17,6 +17,12 @@ Pages: `/itinerary`, `/questions`, `/lodging`. Project decisions are in `CLAUDE.
 
 Pushing to `main` publishes the site.
 
+## Update lodging prices
+
+    npm run prices
+
+This checks Airbnb using Microsoft Edge and saves to `src/lib/prices.json`. Commit and push to publish.
+
 ## Map
 
 The map uses [Leaflet](https://leafletjs.com) with Esri satellite imagery. No API key is needed.

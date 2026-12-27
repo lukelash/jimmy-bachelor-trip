@@ -26,6 +26,12 @@ This repo and site are public. Keep personal details out, including street addre
 - No "Switch party" button.
 - Current questions and answers are placeholders until real ones are provided.
 
+## Checking prices
+- Run `npm run prices` (needs Edge). It rewrites `src/lib/prices.json`, which the lodging page shows. Then publish.
+- Covers Friday to Sunday of each March 2027 weekend, 6 guests. Edit dates in `scripts/check-prices.mjs`.
+- Price per person is always the total divided by 6.
+- If it reports unread prices, Airbnb may have blocked it or changed its page. Don't work around a block.
+
 ## Lodging
 - Six guests, no bed sharing: list only homes with at least six beds. A hot tub is preferred.
 - Listing photos are linked from Airbnb, not copied, with a placeholder if one fails.

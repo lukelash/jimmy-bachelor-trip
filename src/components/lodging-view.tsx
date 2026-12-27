@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PhotoCarousel } from "@/components/photo-carousel";
+import { PriceTable } from "@/components/price-table";
 import VenueMap from "@/components/venue-map";
 import { lodging, options } from "@/lib/lodging";
 import { cn } from "@/lib/utils";
@@ -74,6 +75,7 @@ export function LodgingView() {
             <CardDescription>{option.area} · {option.summary}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-2">
+            <PriceTable link={option.link} />
             <Button variant="secondary" onClick={() => setSelected(i)}>
               <MapPin aria-hidden />
               Show on map

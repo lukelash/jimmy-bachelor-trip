@@ -9,9 +9,9 @@ This repo and site are public. Keep personal details out, including street addre
 - Hosting is a static export on GitHub Pages. Use only free services that need no payment details.
 
 ## Site
-- Next.js, shadcn, TypeScript, Tailwind. Dark mode only, no nav bar.
+- Next.js, shadcn, TypeScript, Tailwind. Dark mode only.
 - Must work well on phones and desktops.
-- No links between pages. `/itinerary`, `/questions` and `/lodging` are reached by URL.
+- Nav bar links to Itinerary and Lodging only. `/questions` has no nav bar and nothing links to it.
 
 ## Itinerary
 - No dates or times; the schedule isn't set.
@@ -33,6 +33,7 @@ This repo and site are public. Keep personal details out, including street addre
 - If it reports unread prices, Airbnb may have blocked it or changed its page. Don't work around a block.
 
 ## Lodging
-- Six guests, no bed sharing: list only homes with at least six beds. A hot tub is preferred.
+- Six guests, no bed sharing: list only homes with at least six beds. Trundles and sofa beds count.
+- Preferred: a hot tub, a grill, plenty of room for drinking, and a location central to the venues.
 - Listing photos are linked from Airbnb, not copied, with a placeholder if one fails.
 - Map on the right (on top on phones) with numbered pins matching the listing cards. Locations are approximate.

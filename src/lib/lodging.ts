@@ -1,17 +1,4 @@
-// Fill these in once the Airbnb is booked. This site is public, so give the area, not the street address.
-export const lodging: {
-  name: string;
-  area: string;
-  link?: string;
-  wishlist: string[];
-} = {
-  name: "Airbnb TBD",
-  area: "Somewhere around Milwaukee",
-  link: undefined, // the Airbnb listing URL
-  wishlist: ["Hot tub", "Grill", "Plenty of room for drinking"],
-};
-
-// Places the group is considering. Photos load from Airbnb's servers and belong to the host.
+// Homes under consideration. The criteria for listing one are in CLAUDE.md.
 export const options: { name: string; area: string; summary: string; lat: number; lng: number; link: string; photos: string[] }[] = [
   {
     "name": "The Little Gray House",

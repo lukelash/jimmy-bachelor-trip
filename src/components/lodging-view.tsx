@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Check, ExternalLink, House, MapPin } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ExternalLink, MapPin } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import { PriceTable } from "@/components/price-table";
 import VenueMap from "@/components/venue-map";
-import { lodging, options } from "@/lib/lodging";
+import { options } from "@/lib/lodging";
 import { cn } from "@/lib/utils";
 
 const pins = options.map(({ name, lat, lng }, index) => ({ name, lat, lng, index }));
@@ -22,38 +21,9 @@ export function LodgingView() {
     cards.current[index]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, []);
   return (
-    <div className="grid flex-1 content-start md:h-dvh md:flex-none md:grid-cols-2 md:content-stretch">
+    <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2 md:content-stretch">
     <div className="flex flex-col gap-6 p-6 md:overflow-y-auto">
       <h1 className="text-center font-serif text-3xl font-bold italic">Where we&apos;re staying</h1>
-      <Card className="shrink-0 pt-0">
-        <div className="flex aspect-video items-center justify-center border-b bg-muted text-muted-foreground">
-          <House aria-hidden className="size-20" />
-        </div>
-        <CardHeader>
-          {!lodging.link && <Badge variant="secondary">Not booked yet</Badge>}
-          <CardTitle className="text-2xl">{lodging.name}</CardTitle>
-          <CardDescription>{lodging.area}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <h2 className="mb-2 font-semibold">What we&apos;re looking for</h2>
-            <ul className="space-y-1">
-              {lodging.wishlist.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <Check aria-hidden className="size-4" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {lodging.link && (
-            <a href={lodging.link} target="_blank" rel="noopener noreferrer" className={buttonVariants()}>
-              View on Airbnb
-              <ExternalLink aria-hidden />
-            </a>
-          )}
-        </CardContent>
-      </Card>
       <h2 className="text-center font-serif text-2xl font-bold italic">Under consideration</h2>
       <Button variant="outline" onClick={() => setSelected(null)}>
         Show all homes on the map

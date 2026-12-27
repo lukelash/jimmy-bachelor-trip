@@ -12,11 +12,13 @@ export const lodging: {
 };
 
 // Places the group is considering. Photos load from Airbnb's servers and belong to the host.
-export const options: { name: string; area: string; summary: string; link: string; photos: string[] }[] = [
+export const options: { name: string; area: string; summary: string; lat: number; lng: number; link: string; photos: string[] }[] = [
   {
     "name": "The Little Gray House",
     "area": "Wauwatosa",
     "summary": "Sleeps 9 · 7 beds · Year-round hot tub",
+    "lat": 43.04976,
+    "lng": -87.99255,
     "link": "https://www.airbnb.com/rooms/46985444",
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-46985444/original/f2f1f96f-02c0-4dff-9cd4-4329f9cdc39e.jpeg",
@@ -80,6 +82,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "Happy Days Home",
     "area": "Milwaukee, near Burbank Playfield",
     "summary": "Sleeps 10 · 8 beds · Hot tub spring to late fall only",
+    "lat": 43.0294,
+    "lng": -87.9915,
     "link": "https://www.airbnb.com/rooms/640743256221789517",
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-640743256221789517/original/0f4f386d-41c6-450c-a5df-a5269d80d37c.jpeg",
@@ -125,6 +129,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "6BR with game room",
     "area": "Near downtown",
     "summary": "Sleeps 14 · 8 or more beds · Year-round hot tub",
+    "lat": 43.0572,
+    "lng": -87.9175,
     "link": "https://www.airbnb.com/rooms/7700854",
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-7700854/original/8c3d7bb6-ed28-4681-ad53-099c702ebcf6.jpeg",
@@ -170,6 +176,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "Downtown Oasis",
     "area": "Brewers Hill/Halyard Park",
     "summary": "Sleeps 14 · 9 beds · Year-round hot tub",
+    "lat": 43.0574,
+    "lng": -87.9182,
     "link": "https://www.airbnb.com/rooms/758020091522874597",
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-758020091522874597/original/08f7e224-f7f1-4a04-83d7-5646144b10a2.jpeg",
@@ -228,6 +236,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "The Mother Lion",
     "area": "Bay View",
     "summary": "Sleeps 10 · 6 beds · Hot tub and sauna (season not stated)",
+    "lat": 42.9966,
+    "lng": -87.8971,
     "link": "https://www.airbnb.com/rooms/1423995637125683426",
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1423995637125683426/original/c2e82d5b-2253-4edd-b91f-0d823a0aa49f.jpeg",
@@ -261,6 +271,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "Bay View Craftsman",
     "area": "Bay View",
     "summary": "Sleeps 12 · 6 beds · Year-round hot tub",
+    "lat": 42.98795,
+    "lng": -87.88425,
     "link": "https://www.airbnb.com/rooms/1500380245855255920",
     "photos": [
       "https://a0.muscache.com/im/pictures/hosting/Hosting-1500380245855255920/original/40d62cdf-6279-4e7e-b986-d3aa7e1eb884.jpeg",
@@ -314,6 +326,8 @@ export const options: { name: string; area: string; summary: string; link: strin
     "name": "4BR Brady St Getaway",
     "area": "Brady Street",
     "summary": "Sleeps 16 · 12 beds · Year-round hot tub",
+    "lat": 43.05305,
+    "lng": -87.90146,
     "link": "https://www.airbnb.com/rooms/46538131",
     "photos": [
       "https://a0.muscache.com/im/pictures/miso/Hosting-46538131/original/7fc6c9d4-1bc7-479d-87fe-68caa3b8cfbd.jpeg",

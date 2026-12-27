@@ -6,6 +6,11 @@ import VenueMap from "@/components/venue-map";
 import { activities } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
+// Venues with a location, keeping each one's number from the list
+const pins = activities.flatMap(({ venue, lat, lng }, index) =>
+  lat === undefined || lng === undefined ? [] : [{ name: venue, lat, lng, index }],
+);
+
 const card =
   "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
 const chosen = "border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-stone-800";
@@ -95,7 +100,7 @@ export function ItineraryView() {
         className="sticky top-0 isolate z-10 order-first h-[40dvh] border-b bg-background md:static md:order-none md:h-full md:border-b-0"
         aria-label="Map of venues"
       >
-        <VenueMap selected={selected} onSelect={setSelected} />
+        <VenueMap pins={pins} selected={selected} onSelect={setSelected} />
       </section>
     </div>
   );

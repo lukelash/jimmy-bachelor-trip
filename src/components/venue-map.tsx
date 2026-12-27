@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type * as Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { activities } from "@/lib/itinerary";
 
 // Esri satellite imagery plus its road and place-name overlays (no API key)
 const esri = "https://server.arcgisonline.com/ArcGIS/rest/services";
@@ -15,10 +14,8 @@ const layers = [
 
 const pinSize = 28;
 
-// Venues with a location, keeping each one's number from the itinerary list
-const pinned = activities.flatMap(({ venue, lat, lng }, index) =>
-  lat === undefined || lng === undefined ? [] : [{ venue, lat, lng, index }],
-);
+// index is the pin's place in the list it belongs to
+export type Pin = { name: string; lat: number; lng: number; index: number };
 
 // Nudges pins that would overlap at this zoom level apart, so every number stays readable.
 // Returns each pin's shift in pixels from its true position.
@@ -46,12 +43,16 @@ function spread(points: { x: number; y: number }[]) {
 }
 
 type Props = {
+  // Must keep the same identity between renders
+  pins: Pin[];
+  // Zoom level when one pin is selected
+  zoom?: number;
   // null shows every venue at once
   selected: number | null;
   onSelect: (index: number) => void;
 };
 
-export default function VenueMap({ selected, onSelect }: Props) {
+export default function VenueMap({ pins, zoom = 16, selected, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const [leaflet, setLeaflet] = useState<{ L: typeof Leaflet; map: Leaflet.Map } | null>(null);
   const markers = useRef<Leaflet.Marker[]>([]);
@@ -85,22 +86,22 @@ export default function VenueMap({ selected, onSelect }: Props) {
     const pin = (i: number, x = 0, y = 0) =>
       L.divIcon({
         className: "venue-pin",
-        html: `<span>${pinned[i].index + 1}</span>`,
+        html: `<span>${pins[i].index + 1}</span>`,
         iconSize: [pinSize, pinSize],
         iconAnchor: [pinSize / 2 - x, pinSize / 2 - y],
       });
-    markers.current = pinned.map(({ venue, lat, lng, index }, i) =>
+    markers.current = pins.map(({ name, lat, lng, index }, i) =>
       L.marker([lat, lng], {
-        title: venue,
+        title: name,
         icon: pin(i),
       })
-        .bindTooltip(venue, { direction: "top", offset: [0, -14] })
+        .bindTooltip(name, { direction: "top", offset: [0, -14] })
         .on("click", () => onSelect(index))
         .addTo(map),
     );
     const arrange = () => {
-      const zoom = map.getZoom();
-      const shifts = spread(pinned.map((p) => map.project([p.lat, p.lng], zoom)));
+      const level = map.getZoom();
+      const shifts = spread(pins.map((p) => map.project([p.lat, p.lng], level)));
       markers.current.forEach((marker, i) => {
         const selectedPin = marker.getElement()?.classList.contains("is-selected");
         marker.setIcon(pin(i, shifts[i].x, shifts[i].y));
@@ -112,23 +113,23 @@ export default function VenueMap({ selected, onSelect }: Props) {
       map.off("zoomend", arrange);
       markers.current.forEach((marker) => marker.remove());
     };
-  }, [leaflet, onSelect]);
+  }, [leaflet, onSelect, pins]);
 
   useEffect(() => {
     if (!leaflet || !container.current) return;
     const { L, map } = leaflet;
     const show = () => {
       map.invalidateSize();
-      const target = pinned.find((p) => p.index === selected);
+      const target = pins.find((p) => p.index === selected);
       if (target) {
-        map.setView([target.lat, target.lng], 16);
+        map.setView([target.lat, target.lng], zoom);
       } else {
         // "All venues", or a venue with no pin
-        map.fitBounds(L.latLngBounds(pinned.map((p) => [p.lat, p.lng])), { padding: [30, 30] });
+        map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng])), { padding: [30, 30] });
       }
     };
     markers.current.forEach((marker, i) => {
-      const isSelected = pinned[i].index === selected;
+      const isSelected = pins[i].index === selected;
       marker.setZIndexOffset(isSelected ? 1000 : 0);
       marker.getElement()?.classList.toggle("is-selected", isSelected);
     });
@@ -136,7 +137,7 @@ export default function VenueMap({ selected, onSelect }: Props) {
     const observer = new ResizeObserver(show);
     observer.observe(container.current);
     return () => observer.disconnect();
-  }, [leaflet, selected]);
+  }, [leaflet, selected, pins, zoom]);
 
   return <div ref={container} className="h-full w-full" />;
 }

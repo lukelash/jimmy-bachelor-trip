@@ -40,7 +40,7 @@ export function LodgingView() {
         >
           <PhotoCarousel name={option.name} photos={option.photos} />
           <CardHeader>
-            {option.noParties && <Badge variant="destructive">No parties allowed</Badge>}
+            {option.noParties && <Badge variant="outline" className="text-muted-foreground">No parties allowed</Badge>}
             <CardTitle className="text-2xl">
               {i + 1}. {option.name}
             </CardTitle>

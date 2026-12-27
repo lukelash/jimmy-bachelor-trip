@@ -11,6 +11,9 @@ Live site: https://lukelash.github.io/jimmy-bachelor-trip/
 
 - Venues: `src/lib/itinerary.ts`
 - Questions and answers: `src/lib/questions.ts`
+- Lodging: `src/lib/lodging.ts`
+
+Pages: `/itinerary`, `/questions`, `/lodging`. Project decisions are in `CLAUDE.md`.
 
 Pushing to `main` publishes the site.
 

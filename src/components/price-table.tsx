@@ -22,8 +22,8 @@ export function PriceTable({ link }: { link: string }) {
       <thead>
         <tr className="border-b text-muted-foreground">
           <th className="py-1 text-left font-medium">Weekend</th>
-          <th className="py-1 text-right font-medium">Total</th>
-          <th className="py-1 text-right font-medium">Per person</th>
+          <th className="py-1 text-right font-medium">Total for the weekend</th>
+          <th className="py-1 text-right font-medium">Per person for the weekend</th>
         </tr>
       </thead>
       <tbody>

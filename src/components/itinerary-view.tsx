@@ -100,7 +100,7 @@ export function ItineraryView() {
         className="sticky top-0 isolate z-10 order-first h-[40dvh] border-b bg-background md:static md:order-none md:h-full md:border-b-0"
         aria-label="Map of venues"
       >
-        <VenueMap pins={pins} selected={selected} onSelect={setSelected} />
+        <VenueMap pins={pins} zoom={13} selected={selected} onSelect={setSelected} />
       </section>
     </div>
   );

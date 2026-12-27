@@ -82,13 +82,13 @@ export function ItineraryView() {
                 aria-label={`Show ${activity.venue} on the map`}
                 className="absolute inset-0 rounded-xl"
               />
-              <p className="font-serif text-lg font-semibold">{numbers[i] && `${numbers[i]}. `}{activity.title}</p>
+              <p className="pr-24 font-serif text-lg font-semibold">{numbers[i] && `${numbers[i]}. `}{activity.title}</p>
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
               <Badge
                 variant="outline"
                 className={cn(
-                  "mt-2 flex",
+                  "absolute top-3 right-3",
                   activity.booked
                     ? "border-green-700 text-green-800 dark:border-green-400 dark:text-green-300"
                     : "text-stone-600 dark:text-stone-400",

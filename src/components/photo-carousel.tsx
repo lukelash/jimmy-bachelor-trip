@@ -68,8 +68,8 @@ export function PhotoCarousel({ name, photos }: { name: string; photos: string[]
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className="left-2" />
-      <CarouselNext className="right-2" />
+      <CarouselPrevious className="left-2 size-11 border-2 border-black/20 bg-white text-black shadow-lg shadow-black/60 hover:bg-amber-300 hover:text-black dark:border-black/20 dark:bg-white dark:hover:bg-amber-300 [&_svg:not([class*=size-])]:size-6" />
+      <CarouselNext className="right-2 size-11 border-2 border-black/20 bg-white text-black shadow-lg shadow-black/60 hover:bg-amber-300 hover:text-black dark:border-black/20 dark:bg-white dark:hover:bg-amber-300 [&_svg:not([class*=size-])]:size-6" />
       <p className="absolute right-2 bottom-2 rounded-full bg-black/70 px-2 py-0.5 text-xs text-white">
         {current + 1} / {photos.length}
       </p>

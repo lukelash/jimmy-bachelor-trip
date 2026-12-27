@@ -15,7 +15,7 @@ This repo and site are public. Keep personal details out, including street addre
 
 ## Itinerary
 - No dates or times; the schedule isn't set.
-- Each card shows Booked or Not booked (`booked` in `src/lib/itinerary.ts`). The Airbnb card (`stay`) is first, unnumbered, with a teal pin.
+- Each card shows Booked or Not booked (`booked` in `src/lib/itinerary.ts`). The Airbnb card (`stay`) is first, unnumbered, with a pin that is always blue.
 - Venue list takes one third of the width, map two thirds. On phones the map stays on top.
 - "All venues" view shows every pin. Venues without a location get no pin.
 - Each real venue card links to the venue.

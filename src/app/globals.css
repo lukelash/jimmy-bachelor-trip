@@ -175,12 +175,9 @@
   }
 }
 
-/* The Airbnb pin */
-.venue-pin.is-stay span {
-  background: #0e7490;
-  color: white;
-}
+/* The Airbnb pin stays blue, selected or not */
+.venue-pin.is-stay span,
 .venue-pin.is-stay.is-selected span {
-  background: #22d3ee;
-  color: #083344;
+  background: #2563eb;
+  color: white;
 }

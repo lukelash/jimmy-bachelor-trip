@@ -20,5 +20,4 @@ export const activities: Activity[] = [
   { title: "WhirlyBall", venue: "WhirlyBall Brookfield", link: "https://www.whirlyball.com/brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11 },
   { title: "Play pool", venue: "Romine's High Pockets", link: "https://www.google.com/maps/search/?api=1&query=Romine%27s+High+Pockets+6125+S+27th+St", address: "6125 S 27th St, Milwaukee, WI 53221", lat: 42.9335, lng: -87.9515 },
   { title: "Weekend-long goon sesh", venue: "Milwaukee Police Department", link: "https://city.milwaukee.gov/police", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187 },
-  { title: "Drinking, hot tubbing and grilling meat", venue: "Airbnb TBD" },
 ];

@@ -27,7 +27,7 @@ export function LodgingView() {
       <h1 className="text-center font-serif text-3xl font-bold italic">Where we&apos;re staying</h1>
       <h2 className="text-center font-serif text-2xl font-bold italic">Under consideration</h2>
       <Button variant="outline" onClick={() => setSelected(null)}>
-        Show all homes on the map
+        Zoom out map to see all Airbnbs
       </Button>
       {options.map((option, i) => (
         <Card

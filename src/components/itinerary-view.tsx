@@ -2,13 +2,20 @@
 
 import { useState } from "react";
 import { Beer, ExternalLink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import VenueMap from "@/components/venue-map";
 import { activities } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
-// Venues with a location, keeping each one's number from the list
-const pins = activities.flatMap(({ venue, lat, lng }, index) =>
-  lat === undefined || lng === undefined ? [] : [{ name: venue, lat, lng, index }],
+// Activities are numbered in order; the place we stay is not
+const numbers = activities.map((activity, i) =>
+  activity.stay ? undefined : activities.slice(0, i + 1).filter((a) => !a.stay).length,
+);
+// Venues with a location
+const pins = activities.flatMap(({ venue, lat, lng, stay }, index) =>
+  lat === undefined || lng === undefined
+    ? []
+    : [{ name: venue, lat, lng, index, stay, label: numbers[index]?.toString() }],
 );
 
 const card =
@@ -66,7 +73,7 @@ export function ItineraryView() {
             </button>
           </li>
           {activities.map((activity, i) => (
-            <li key={activity.title} className={cn(card, "relative", selected === i && chosen)}>
+            <li key={activity.title} className={cn(card, "relative", selected === i && chosen, activity.stay && "border-cyan-700 dark:border-cyan-400")}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"
@@ -75,9 +82,20 @@ export function ItineraryView() {
                 aria-label={`Show ${activity.venue} on the map`}
                 className="absolute inset-0 rounded-xl"
               />
-              <p className="font-serif text-lg font-semibold">{i + 1}. {activity.title}</p>
+              <p className="font-serif text-lg font-semibold">{numbers[i] && `${numbers[i]}. `}{activity.title}</p>
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
+              <Badge
+                variant="outline"
+                className={cn(
+                  "mt-2 flex",
+                  activity.booked
+                    ? "border-green-700 text-green-800 dark:border-green-400 dark:text-green-300"
+                    : "text-stone-600 dark:text-stone-400",
+                )}
+              >
+                {activity.booked ? "Booked" : "Not booked"}
+              </Badge>
               {activity.link && (
                 <a
                   href={activity.link}

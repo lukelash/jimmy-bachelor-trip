@@ -15,7 +15,18 @@ const layers = [
 const pinSize = 28;
 
 // index is the pin's place in the list it belongs to
-export type Pin = { name: string; lat: number; lng: number; index: number };
+export type Pin = {
+  name: string;
+  lat: number;
+  lng: number;
+  index: number;
+  // The place we stay gets its own color and a house instead of a number
+  stay?: boolean;
+  label?: string;
+};
+
+const house =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>';
 
 // Nudges pins that would overlap at this zoom level apart, so every number stays readable.
 // Returns each pin's shift in pixels from its true position.
@@ -85,8 +96,8 @@ export default function VenueMap({ pins, zoom = 16, selected, onSelect }: Props)
     const { L, map } = leaflet;
     const pin = (i: number, x = 0, y = 0) =>
       L.divIcon({
-        className: "venue-pin",
-        html: `<span>${pins[i].index + 1}</span>`,
+        className: pins[i].stay ? "venue-pin is-stay" : "venue-pin",
+        html: `<span>${pins[i].stay ? house : (pins[i].label ?? pins[i].index + 1)}</span>`,
         iconSize: [pinSize, pinSize],
         iconAnchor: [pinSize / 2 - x, pinSize / 2 - y],
       });

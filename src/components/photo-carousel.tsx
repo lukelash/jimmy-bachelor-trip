@@ -14,6 +14,7 @@ import {
 // Shows a placeholder in place of a photo that fails to load
 function Photo({ src, alt }: { src: string; alt: string }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   if (failed) {
     return (
@@ -29,20 +30,29 @@ function Photo({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    // Plain img: these load straight from Airbnb
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      // Catches a failure that happened before the page became interactive
-      ref={(img) => {
-        if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-      }}
-      onError={() => setFailed(true)}
-      src={src}
-      alt={alt}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      className="aspect-[3/2] w-full bg-muted object-cover"
-    />
+    <div className="relative aspect-[3/2] w-full bg-muted">
+      {/* Skeleton shown until this photo arrives */}
+      {!loaded && (
+        <div role="status" aria-label="Loading photo" className="absolute inset-0 animate-pulse bg-foreground/15" />
+      )}
+      {/* Plain img: these load straight from Airbnb */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        // Catches a load or failure that happened before the page became interactive
+        ref={(img) => {
+          if (!img?.complete) return;
+          if (img.naturalWidth === 0) setFailed(true);
+          else setLoaded(true);
+        }}
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        src={src}
+        alt={alt}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className={`relative size-full object-cover transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+      />
+    </div>
   );
 }
 

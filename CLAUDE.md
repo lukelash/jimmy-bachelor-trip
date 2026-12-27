@@ -35,5 +35,6 @@ This repo and site are public. Keep personal details out, including street addre
 ## Lodging
 - Six guests, no bed sharing: list only homes with at least six beds. Trundles and sofa beds count.
 - Preferred: a hot tub, a grill, plenty of room for drinking, and a location central to the venues.
+- Homes that ban parties may be listed, but their card must say so (`noParties` in `src/lib/lodging.ts`).
 - Listing photos are linked from Airbnb, not copied, with a placeholder if one fails.
 - Map on the right (on top on phones) with numbered pins matching the listing cards. Locations are approximate.

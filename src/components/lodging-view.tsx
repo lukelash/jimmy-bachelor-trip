@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { ExternalLink, MapPin } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PhotoCarousel } from "@/components/photo-carousel";
@@ -39,6 +40,7 @@ export function LodgingView() {
         >
           <PhotoCarousel name={option.name} photos={option.photos} />
           <CardHeader>
+            {option.noParties && <Badge variant="destructive">No parties allowed</Badge>}
             <CardTitle className="text-2xl">
               {i + 1}. {option.name}
             </CardTitle>

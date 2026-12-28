@@ -71,7 +71,7 @@ export function ItineraryView() {
         <div className="p-4 md:h-full md:overflow-y-auto">
         <h1 className="mb-4 flex items-center gap-2 font-serif text-3xl font-bold italic">
           <Beer aria-hidden className="size-8" />
-          Itinerary
+          Itinerary (March 12-14)
         </h1>
         <ol className="space-y-3">
           <li>

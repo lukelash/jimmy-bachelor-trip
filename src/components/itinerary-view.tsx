@@ -23,7 +23,7 @@ const card =
   "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
 const chosen = "border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-stone-800";
 
-function BookedBadge({ booked, className }: { booked: boolean; className?: string }) {
+function BookedBadge({ booked, status, className }: { booked: boolean; status?: string; className?: string }) {
   return (
     <Badge
       variant="outline"
@@ -34,7 +34,7 @@ function BookedBadge({ booked, className }: { booked: boolean; className?: strin
         className,
       )}
     >
-      {booked ? "Booked" : "Not booked"}
+      {status ?? (booked ? "Booked" : "Not booked")}
     </Badge>
   );
 }
@@ -108,7 +108,7 @@ export function ItineraryView() {
                 />
               </li>
             ) : (
-            <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>
+            <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500", activity.status && "pt-11")}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"
@@ -120,7 +120,7 @@ export function ItineraryView() {
               <p className="pr-24 font-serif text-lg font-semibold">{numbers[i] && `${numbers[i]}. `}{activity.title}</p>
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
-              <BookedBadge booked={activity.booked} className="absolute top-3 right-3" />
+              <BookedBadge booked={activity.booked} status={activity.status} className="absolute top-3 right-3" />
               {activity.link && (
                 <a
                   href={activity.link}

@@ -3,11 +3,13 @@ export type Activity = {
   // Where we sleep: shown without a number, with its own pin color
   // Set to true once it is reserved
   booked: boolean;
+  // Pill wording to show instead of Booked / Not booked
+  status?: string;
   stay?: boolean;
   // A meal: a shorter card with no number, venue or pin
   meal?: boolean;
   // Heading the card sits under. Keep cards with the same day next to each other.
-  day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities";
+  day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities?";
   title: string;
   venue: string;
   tagline?: string;
@@ -18,7 +20,7 @@ export type Activity = {
 };
 
 export const activities: Activity[] = [
-  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: false },
+  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: false, status: "Booking pending acceptance by the host" },
   { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
   { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false },
@@ -32,8 +34,8 @@ export const activities: Activity[] = [
   { day: "Sunday", title: "WhirlyBall", venue: "WhirlyBall Brookfield", link: "https://www.whirlyball.com/brookfield", address: "185 S Moorland Rd, Brookfield, WI 53005", lat: 43.0304, lng: -88.11, booked: false },
   { day: "Sunday", meal: true, title: "Lunch", venue: "", booked: false },
   { day: "Sunday", title: "Clay shooting", venue: "Waukesha Gun Club", link: "https://www.waukeshagunclub.org", address: "N22W23170 Watertown Rd, Waukesha, WI 53188", lat: 43.0608, lng: -88.2086, booked: false },
-  { day: "All weekend", title: "Weekend-long goon sesh", venue: "Milwaukee Police Department", link: "https://city.milwaukee.gov/police", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187, booked: false },
-  { day: "Extra activities", title: "Skydiving", venue: "Skydive Midwest Skydiving Center", link: "https://skydivemidwest.com", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566, booked: false },
-  { day: "Extra activities", title: "Paintball", venue: "Siege Paintball", link: "https://siegepb.com", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969, booked: false },
-  { day: "Extra activities", title: "Go-karting", venue: "K1 Speed", link: "https://www.k1speed.com/milwaukee-location.html", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055, booked: false },
+  { day: "All weekend", title: "Getting arrested", venue: "Milwaukee Police Department", link: "https://city.milwaukee.gov/police", address: "749 W State St, Milwaukee, WI 53233", lat: 43.0431, lng: -87.9187, booked: false },
+  { day: "Extra activities?", title: "Skydiving", venue: "Skydive Midwest Skydiving Center", link: "https://skydivemidwest.com", address: "13851 56th Rd, Sturtevant, WI 53177", lat: 42.7046, lng: -87.9566, booked: false },
+  { day: "Extra activities?", title: "Paintball", venue: "Siege Paintball", link: "https://siegepb.com", address: "W224S10030 Big Bend Dr, Big Bend, WI 53103", lat: 42.8616, lng: -88.1969, booked: false },
+  { day: "Extra activities?", title: "Go-karting", venue: "K1 Speed", link: "https://www.k1speed.com/milwaukee-location.html", address: "W229N1400 Westwood Dr, Waukesha, WI 53186", lat: 43.0502, lng: -88.2055, booked: false },
 ];

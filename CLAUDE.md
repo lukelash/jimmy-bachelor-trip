@@ -40,3 +40,6 @@ This repo and site are public. Keep personal details out, including street addre
 - Homes that ban parties may be listed, but their card must say so (`noParties` in `src/lib/lodging.ts`).
 - Listing photos are linked from Airbnb, not copied, with a placeholder if one fails.
 - Map on the right (on top on phones) with numbered pins matching the listing cards. Locations are approximate.
+
+## Settle up
+- `/itinerary/settle-up`: what Lucas paid and who still owes. No inputs; amounts are edited in `src/lib/settle-up.ts`. Names stay alphabetical.

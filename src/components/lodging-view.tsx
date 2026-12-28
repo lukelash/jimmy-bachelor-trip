@@ -30,7 +30,7 @@ export function LodgingView() {
   return (
     <div className="grid flex-1 content-start md:h-[calc(100dvh-3.5rem)] md:flex-none md:grid-cols-2 md:content-stretch">
     <div className="flex flex-col gap-6 p-6 md:overflow-y-auto">
-      <h1 className="text-center font-serif text-3xl font-bold italic">Where we&apos;re staying</h1>
+      <h1 className="sr-only">Lodging</h1>
       <Button variant="outline" onClick={() => setSelected(null)}>
         Zoom out map to see all Airbnbs
       </Button>

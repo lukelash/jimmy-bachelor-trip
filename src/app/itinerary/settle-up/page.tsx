@@ -23,22 +23,6 @@ export default function SettleUpPage() {
     <div className="mx-auto w-full max-w-2xl space-y-8 p-4">
       <h1 className="font-serif text-3xl font-bold italic">Settle up</h1>
 
-      <section aria-labelledby="owes">
-        <h2 id="owes" className="mb-2 text-xl font-semibold">Who owes {payer}</h2>
-        <ul>
-          {people.map((person) => (
-            <li key={person} className="flex justify-between gap-3 border-b py-2">
-              <span className="font-medium">{person}</span>
-              {person === payer ? (
-                <span className="text-muted-foreground">Fronted the costs</span>
-              ) : (
-                <span className="font-semibold tabular-nums">{money(balance(person))}</span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section aria-labelledby="paid">
         <h2 id="paid" className="mb-2 text-xl font-semibold">What each activity cost</h2>
         <ul className="text-sm">
@@ -59,6 +43,22 @@ export default function SettleUpPage() {
             <span>Total</span>
             <span className="tabular-nums">{money(total)}</span>
           </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="owes">
+        <h2 id="owes" className="mb-2 text-xl font-semibold">The Fellas</h2>
+        <ul>
+          {people.map((person) => (
+            <li key={person} className="flex justify-between gap-3 border-b py-2">
+              <span className="font-medium">{person}</span>
+              {person === payer ? (
+                <span className="text-muted-foreground">-</span>
+              ) : (
+                <span className="font-semibold tabular-nums">{money(balance(person))}</span>
+              )}
+            </li>
+          ))}
         </ul>
       </section>
     </div>

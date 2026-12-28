@@ -44,8 +44,31 @@ function LoveBackdrop({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Progress survives a refresh and is cleared when the tab closes
+const storageKey = "quiz-progress";
+
+type Progress = { party: PartyKey; current: number; revealed: number[] };
+
+function loadProgress(): Progress | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "null");
+    return saved && Object.hasOwn(parties, saved.party) && Array.isArray(saved.revealed) ? saved : null;
+  } catch {
+    return null; // storage blocked or unreadable
+  }
+}
+
 export function QuestionGame() {
   const [party, setParty] = useState<PartyKey | null>(null);
+
+  // Storage only exists in the browser, so read it after the first render
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    setParty(loadProgress()?.party ?? null);
+    setLoaded(true);
+  }, []);
+
+  if (!loaded) return <LoveBackdrop>{null}</LoveBackdrop>;
 
   if (!party) {
     return (
@@ -72,8 +95,19 @@ function Game({ party }: { party: PartyKey }) {
   const { subject, answeredBy, questions } = selectedParty;
   const answerPhoto = "answerPhoto" in selectedParty ? selectedParty.answerPhoto : undefined;
   const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [revealed, setRevealed] = useState<number[]>([]);
+  const [saved] = useState(() => {
+    const progress = loadProgress();
+    return progress?.party === party ? progress : null;
+  });
+  const [current, setCurrent] = useState(saved?.current ?? 0);
+  const [revealed, setRevealed] = useState<number[]>(saved?.revealed ?? []);
+  const [options] = useState(() => ({ startIndex: saved?.current ?? 0 }));
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ party, current, revealed }));
+    } catch {} // the game still works without saving
+  }, [party, current, revealed]);
 
   useEffect(() => {
     if (!api) return;
@@ -91,7 +125,7 @@ function Game({ party }: { party: PartyKey }) {
         Question {current + 1} of {questions.length}
       </p>
       <div className="w-full max-w-xl px-12">
-        <Carousel setApi={setApi}>
+        <Carousel setApi={setApi} opts={options}>
           <CarouselContent>
             {questions.map((item, i) => (
               // Off-screen slides are inert so keyboard focus stays on the visible one

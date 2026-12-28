@@ -22,7 +22,7 @@ This repo and site are public. Keep personal details out, including street addre
 - Brew City theme (amber, bubbles). Keep the map's road overlay faint.
 
 ## Questions
-- Love theme. Pick Jimmy's or Kenz's party; 10 questions each. Cubs logos drift in the background.
+- Love theme. Pick Jimmy's or Kenz's party; 10 questions each. Cubs logos drift in the background. Progress is kept in session storage.
 - The partner's answer and photo appear on "Show answer", without moving the question text.
 - No "Switch party" button.
 - Current questions and answers are placeholders until real ones are provided.

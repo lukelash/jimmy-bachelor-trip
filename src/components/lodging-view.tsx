@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { ExternalLink, MapPin } from "lucide-react";
+import { ExternalLink, MapPin, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,6 +47,13 @@ export function LodgingView() {
             selected === i && "ring-2 ring-amber-400",
           )}
         >
+          {option.link === chosenLink && (
+            // The negative margin closes the card's gap so the banner sits on the photo
+            <p className="-mb-(--card-spacing) flex items-center justify-center gap-2 bg-stone-900 px-4 py-3 font-semibold text-amber-300">
+              <Star aria-hidden className="size-5 fill-current" />
+              Our selected Airbnb
+            </p>
+          )}
           <PhotoCarousel name={option.name} photos={option.photos} />
           <CardHeader>
             {option.noParties && <Badge variant="outline" className="text-muted-foreground">No parties allowed</Badge>}

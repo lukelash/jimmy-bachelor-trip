@@ -147,8 +147,8 @@
   transform: scale(1.3);
 }
 
-/* Hearts drifting up the questions page */
-.floating-heart {
+/* Logos drifting up the questions page */
+.floating-logo {
   bottom: -60px;
   animation: float-up linear infinite;
 }
@@ -158,7 +158,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .floating-heart {
+  .floating-logo {
     animation: none;
     bottom: 20%;
   }

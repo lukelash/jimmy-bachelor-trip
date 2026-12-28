@@ -12,19 +12,23 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import cubs from "@/assets/cubs.svg";
 import { parties, type PartyKey } from "@/lib/questions";
 
 const loveButton = "rounded-full bg-rose-600 text-white hover:bg-rose-500";
 
-// Pink backdrop with hearts drifting upward
+// Pink backdrop with Cubs logos drifting upward
 function LoveBackdrop({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative isolate flex flex-1 flex-col items-center justify-center gap-6 overflow-hidden bg-gradient-to-br from-pink-100 via-rose-200 to-fuchsia-200 p-6 text-center text-rose-950 dark:from-rose-950 dark:via-pink-950 dark:to-fuchsia-950 dark:text-rose-50">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {Array.from({ length: 14 }, (_, i) => (
-          <Heart
+          // Plain img: a small local SVG needs no optimising
+          <img
             key={i}
-            className="floating-heart absolute fill-current text-rose-500/30"
+            src={cubs.src}
+            alt=""
+            className="floating-logo absolute opacity-40"
             style={{
               left: `${(i * 37 + 5) % 95}%`,
               width: 18 + ((i * 13) % 30),

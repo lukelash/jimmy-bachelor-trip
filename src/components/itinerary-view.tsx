@@ -28,10 +28,10 @@ function BookedBadge({ booked, className }: { booked: boolean; className?: strin
     <Badge
       variant="outline"
       className={cn(
-        className,
         booked
           ? "border-green-700 text-green-800 dark:border-green-400 dark:text-green-300"
           : "text-stone-600 dark:text-stone-400",
+        className,
       )}
     >
       {booked ? "Booked" : "Not booked"}
@@ -97,12 +97,15 @@ export function ItineraryView() {
               </li>
             )}
             {activity.meal ? (
-              <li className={cn(card, "flex items-center justify-between gap-2 border-dashed py-2 shadow-none hover:bg-amber-50/95 dark:hover:bg-stone-900/90")}>
+              <li className={cn(card, "flex items-center justify-between gap-2 border-dashed border-amber-800/50 bg-[#e3c9a0] py-2 text-stone-900 shadow-none hover:bg-[#e3c9a0] dark:border-amber-800/60 dark:bg-[#d2b48c] dark:hover:bg-[#d2b48c]")}>
                 <p className="flex items-center gap-2 font-serif font-semibold">
                   <Utensils aria-hidden className="size-4" />
                   {activity.title}
                 </p>
-                <BookedBadge booked={activity.booked} />
+                <BookedBadge
+                  booked={activity.booked}
+                  className={activity.booked ? "dark:border-green-800 dark:text-green-900" : "border-stone-700/50 text-stone-800 dark:border-stone-700/50 dark:text-stone-800"}
+                />
               </li>
             ) : (
             <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>

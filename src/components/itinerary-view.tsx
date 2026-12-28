@@ -1,15 +1,16 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { Beer, ExternalLink } from "lucide-react";
+import { Beer, ExternalLink, Utensils } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import VenueMap from "@/components/venue-map";
-import { activities } from "@/lib/itinerary";
+import { activities, type Activity } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
-// Activities are numbered in order; the place we stay is not
+// Activities are numbered in order; meals and the place we stay are not
+const numbered = ({ stay, meal }: Activity) => !stay && !meal;
 const numbers = activities.map((activity, i) =>
-  activity.stay ? undefined : activities.slice(0, i + 1).filter((a) => !a.stay).length,
+  numbered(activity) ? activities.slice(0, i + 1).filter(numbered).length : undefined,
 );
 // Venues with a location
 const pins = activities.flatMap(({ venue, lat, lng, stay }, index) =>
@@ -22,12 +23,21 @@ const card =
   "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
 const chosen = "border-amber-600 bg-amber-100 dark:border-amber-400 dark:bg-stone-800";
 
-// Shown under each day's heading
-const meals: Record<string, string> = {
-  Friday: "Dinner first",
-  Saturday: "Breakfast, lunch and dinner in between",
-  Sunday: "Breakfast and lunch before heading home",
-};
+function BookedBadge({ booked, className }: { booked: boolean; className?: string }) {
+  return (
+    <Badge
+      variant="outline"
+      className={cn(
+        className,
+        booked
+          ? "border-green-700 text-green-800 dark:border-green-400 dark:text-green-300"
+          : "text-stone-600 dark:text-stone-400",
+      )}
+    >
+      {booked ? "Booked" : "Not booked"}
+    </Badge>
+  );
+}
 
 // Bubbles rising behind the list, like a glass of beer
 function Bubbles() {
@@ -80,13 +90,21 @@ export function ItineraryView() {
             </button>
           </li>
           {activities.map((activity, i) => (
-            <Fragment key={activity.title}>
+            <Fragment key={`${activity.day}-${activity.title}`}>
             {activity.day && activity.day !== activities[i - 1]?.day && (
               <li className="pt-3">
                 <h2 className="font-serif text-2xl font-bold italic">{activity.day}</h2>
-                {meals[activity.day] && <p className="text-sm">{meals[activity.day]}</p>}
               </li>
             )}
+            {activity.meal ? (
+              <li className={cn(card, "flex items-center justify-between gap-2 border-dashed py-2 shadow-none hover:bg-amber-50/95 dark:hover:bg-stone-900/90")}>
+                <p className="flex items-center gap-2 font-serif font-semibold">
+                  <Utensils aria-hidden className="size-4" />
+                  {activity.title}
+                </p>
+                <BookedBadge booked={activity.booked} />
+              </li>
+            ) : (
             <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
@@ -99,17 +117,7 @@ export function ItineraryView() {
               <p className="pr-24 font-serif text-lg font-semibold">{numbers[i] && `${numbers[i]}. `}{activity.title}</p>
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
-              <Badge
-                variant="outline"
-                className={cn(
-                  "absolute top-3 right-3",
-                  activity.booked
-                    ? "border-green-700 text-green-800 dark:border-green-400 dark:text-green-300"
-                    : "text-stone-600 dark:text-stone-400",
-                )}
-              >
-                {activity.booked ? "Booked" : "Not booked"}
-              </Badge>
+              <BookedBadge booked={activity.booked} className="absolute top-3 right-3" />
               {activity.link && (
                 <a
                   href={activity.link}
@@ -123,6 +131,7 @@ export function ItineraryView() {
                 </a>
               )}
             </li>
+            )}
             </Fragment>
           ))}
         </ol>

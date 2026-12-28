@@ -15,6 +15,7 @@ This repo and site are public. Keep personal details out, including street addre
 
 ## Itinerary
 - Cards are grouped by day (`day` in `src/lib/itinerary.ts`), with no clock times or dates. Unscheduled activities go under "Extra activities" at the bottom; never delete them.
+- Days have short meal cards (`meal`): no restaurant names for now, no number or pin.
 - Each card shows Booked or Not booked (`booked` in `src/lib/itinerary.ts`). The Airbnb card (`stay`) is first, unnumbered, with a pin that is always blue.
 - Venue list takes one third of the width, map two thirds. On phones the map stays on top.
 - "All venues" view shows every pin. Venues without a location get no pin.

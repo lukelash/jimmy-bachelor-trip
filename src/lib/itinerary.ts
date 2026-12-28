@@ -16,7 +16,7 @@ export type Activity = {
 };
 
 export const activities: Activity[] = [
-  { stay: true, title: "Airbnb", venue: "Bay View Craftsman", tagline: "Placeholder until we book. Location is approximate.", link: "https://www.airbnb.com/rooms/1500380245855255920", lat: 42.98795, lng: -87.88425, booked: false },
+  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Placeholder until we book. Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: false },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
   { day: "Saturday", title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", link: "https://saintpatricksparade.org/parade-route", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166, booked: false },
   { day: "Saturday", title: "Brewery visit", venue: "Lakefront Brewery", link: "https://lakefrontbrewery.com", tagline: "Brewery tour with some drinks included", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052, booked: false },

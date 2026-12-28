@@ -20,7 +20,7 @@ export type Activity = {
 };
 
 export const activities: Activity[] = [
-  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: false, status: "Booking pending acceptance by the host" },
+  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: false, status: "Booking requested" },
   { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
   { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false },

@@ -108,7 +108,7 @@ export function ItineraryView() {
                 />
               </li>
             ) : (
-            <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500", activity.status && "pt-11")}>
+            <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>
               {/* Covers the whole card, so tapping anywhere but the link moves the map */}
               <button
                 type="button"

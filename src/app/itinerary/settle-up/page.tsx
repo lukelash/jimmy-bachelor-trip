@@ -4,16 +4,17 @@ import { expenses, payer, people, repayments, type Person } from "@/lib/settle-u
 
 export const metadata: Metadata = { title: "Settle up" };
 
-// Work in cents so the sums stay exact; leftover pennies stay with the payer
+// Work in cents. Shares are rounded down (the payer keeps the spare pennies); totals are shown exactly.
 const cents = (dollars: number) => Math.round(dollars * 100);
 const money = (c: number) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 function balance(person: Person) {
   const share = expenses.reduce((sum, { paid, split = [...people] }) => {
-    return split.includes(person) ? sum + Math.floor(cents(paid) / split.length) : sum;
+    return split.includes(person) ? sum + cents(paid) / split.length : sum;
   }, 0);
   const repaid = repayments.filter((r) => r.from === person).reduce((sum, r) => sum + cents(r.amount), 0);
-  return share - repaid;
+  // Round down once, after adding up; the tiny offset guards against floating-point error
+  return Math.floor(share + 1e-6) - repaid;
 }
 
 export default function SettleUpPage() {

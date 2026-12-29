@@ -43,4 +43,4 @@ This repo and site are public. Keep personal details out, including street addre
 - The home on the itinerary (`stay` link) is listed first on a gold card with a star banner.
 
 ## Settle up
-- `/itinerary/settle-up`: what Lucas paid and who still owes. No inputs; amounts are edited in `src/lib/settle-up.ts`. Names stay alphabetical.
+- `/itinerary/settle-up`: what Lucas paid and who still owes. No inputs; amounts are edited in `src/lib/settle-up.ts`. Names stay alphabetical. Each person's share is rounded down to the cent; totals are always exact.

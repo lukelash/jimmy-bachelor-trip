@@ -9,7 +9,7 @@ export type Activity = {
   // A meal: a shorter card with no number, venue or pin
   meal?: boolean;
   // Shown by the card's "Grocery list" button
-  groceries?: string[];
+  groceries?: { recipe: string; items: string[] }[];
   // Heading the card sits under. Keep cards with the same day next to each other.
   day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities?";
   title: string;
@@ -21,16 +21,21 @@ export type Activity = {
   lng?: number;
 };
 
-// For the house: breakfast sandwiches (two each for six people) and beer
+// Grouped by recipe. Sandwich quantities are two each for six people.
 const groceries = [
-  "English muffins (12)",
-  "Eggs (12)",
-  "Sliced cheese (12 slices)",
-  "Bacon or sausage patties (2 packs)",
-  "Butter",
-  "Salt and pepper",
-  "Hot sauce or ketchup",
-  "Beer",
+  {
+    recipe: "Breakfast sandwiches",
+    items: [
+      "English muffins (12)",
+      "Eggs (12)",
+      "Sliced cheese (12 slices)",
+      "Bacon or sausage patties (2 packs)",
+      "Butter",
+      "Salt and pepper",
+      "Hot sauce or ketchup",
+    ],
+  },
+  { recipe: "Booze", items: ["Beer"] },
 ];
 
 export const activities: Activity[] = [

@@ -140,11 +140,16 @@ export function ItineraryView() {
                   </PopoverTrigger>
                   <PopoverContent>
                     <PopoverTitle>Grocery list</PopoverTitle>
-                    <ul className="list-disc space-y-1 pl-5">
-                      {activity.groceries.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    {activity.groceries.map(({ recipe, items }) => (
+                      <section key={recipe}>
+                        <h3 className="mb-1 font-semibold">{recipe}</h3>
+                        <ul className="list-disc space-y-1 pl-5">
+                          {items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
                   </PopoverContent>
                 </Popover>
               )}

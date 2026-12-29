@@ -2,7 +2,7 @@
 
 # Project decisions
 
-This repo and site are public. Keep personal details out, including street addresses of lodging and door codes.
+This repo and site are public. Keep personal details out, including door codes. The booked Airbnb's street address is shown on the itinerary at the owner's request; add no other lodging addresses.
 
 ## Workflow
 - Publish each finished change: build, commit, push to `main`, and check that the deploy succeeds.

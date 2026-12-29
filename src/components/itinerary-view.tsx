@@ -123,6 +123,16 @@ export function ItineraryView() {
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
               <BookedBadge booked={activity.booked} status={activity.status} className="absolute top-3 right-3" />
+              {activity.stay && activity.address && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activity.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative mt-1 block w-fit py-1 text-sm underline underline-offset-4"
+                >
+                  {activity.address}
+                </a>
+              )}
               {activity.groceries && (
                 <Popover>
                   <PopoverTrigger render={<Button variant="outline" size="sm" className="relative mt-2 mr-3" />}>

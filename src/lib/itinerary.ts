@@ -34,7 +34,7 @@ const groceries = [
 ];
 
 export const activities: Activity[] = [
-  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: true, groceries },
+  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", address: "2979 North Bremen Street, Milwaukee, WI 53212, United States", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.0728, lng: -87.90055, booked: true, groceries },
   { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
   { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false },

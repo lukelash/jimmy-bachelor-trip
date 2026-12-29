@@ -12,7 +12,7 @@ export type Expense = {
 };
 
 export const expenses: Expense[] = [
-  { name: "Airbnb", paid: 0 },
+  { name: "Airbnb", paid: 1604.62 },
   { name: "Friday dinner", paid: 0 },
   { name: "Bar night", paid: 0 },
   { name: "Saturday breakfast", paid: 0 },

@@ -8,7 +8,7 @@ export type Activity = {
   stay?: boolean;
   // A meal: a shorter card with no number, venue or pin
   meal?: boolean;
-  // Shown by a meal card's "Grocery list" button
+  // Shown by the card's "Grocery list" button
   groceries?: string[];
   // Heading the card sits under. Keep cards with the same day next to each other.
   day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities?";
@@ -21,8 +21,8 @@ export type Activity = {
   lng?: number;
 };
 
-// Enough for six people, two sandwiches each
-const breakfastSandwiches = [
+// For the house: breakfast sandwiches (two each for six people) and beer
+const groceries = [
   "English muffins (12)",
   "Eggs (12)",
   "Sliced cheese (12 slices)",
@@ -30,13 +30,14 @@ const breakfastSandwiches = [
   "Butter",
   "Salt and pepper",
   "Hot sauce or ketchup",
+  "Beer",
 ];
 
 export const activities: Activity[] = [
-  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: true },
+  { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", tagline: "Location is approximate.", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.07363, lng: -87.90143, booked: true, groceries },
   { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
-  { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false, groceries: breakfastSandwiches },
+  { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false },
   { day: "Saturday", title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", link: "https://saintpatricksparade.org/parade-route", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166, booked: false },
   { day: "Saturday", meal: true, title: "Lunch", venue: "", booked: false },
   { day: "Saturday", title: "Brewery visit", venue: "Lakefront Brewery", link: "https://lakefrontbrewery.com", tagline: "Brewery tour with some drinks included", address: "1872 N Commerce St, Milwaukee, WI 53212", lat: 43.0547, lng: -87.9052, booked: false },

@@ -73,7 +73,7 @@ export function ItineraryView() {
         <div className="p-4 md:h-full md:overflow-y-auto">
         <h1 className="mb-4 flex items-center gap-2 font-serif text-3xl font-bold italic">
           <Beer aria-hidden className="size-8" />
-          Itinerary (March 12-14)
+          <span>Itinerary <span className="whitespace-nowrap">(March 12-14)</span></span>
         </h1>
         <ol className="space-y-3">
           <li>
@@ -104,23 +104,6 @@ export function ItineraryView() {
                   <Utensils aria-hidden className="size-4" />
                   {activity.title}
                 </p>
-                {activity.groceries && (
-                  <Popover>
-                    <PopoverTrigger
-                      render={<Button variant="outline" size="sm" className="ml-auto border-stone-700/50 bg-transparent text-stone-900 dark:border-stone-700/50 dark:bg-transparent dark:text-stone-900" />}
-                    >
-                      Grocery list
-                    </PopoverTrigger>
-                    <PopoverContent>
-                      <PopoverTitle>Breakfast sandwiches</PopoverTitle>
-                      <ul className="list-disc space-y-1 pl-5">
-                        {activity.groceries.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </PopoverContent>
-                  </Popover>
-                )}
                 <BookedBadge
                   booked={activity.booked}
                   className={activity.booked ? "dark:border-green-800 dark:text-green-900" : "border-stone-700/50 text-stone-800 dark:border-stone-700/50 dark:text-stone-800"}
@@ -140,6 +123,21 @@ export function ItineraryView() {
               <p className="text-sm text-stone-600 dark:text-amber-200/70">{activity.venue}</p>
               {activity.tagline && <p className="mt-1 text-sm italic">{activity.tagline}</p>}
               <BookedBadge booked={activity.booked} status={activity.status} className="absolute top-3 right-3" />
+              {activity.groceries && (
+                <Popover>
+                  <PopoverTrigger render={<Button variant="outline" size="sm" className="relative mt-2 mr-3" />}>
+                    Grocery list
+                  </PopoverTrigger>
+                  <PopoverContent>
+                    <PopoverTitle>Grocery list</PopoverTitle>
+                    <ul className="list-disc space-y-1 pl-5">
+                      {activity.groceries.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </PopoverContent>
+                </Popover>
+              )}
               {activity.link && (
                 <a
                   href={activity.link}

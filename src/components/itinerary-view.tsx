@@ -3,8 +3,7 @@
 import { Fragment, useState } from "react";
 import { Beer, ExternalLink, Utensils } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import VenueMap from "@/components/venue-map";
 import { activities, type Activity } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
@@ -133,26 +132,6 @@ export function ItineraryView() {
                   {activity.address}
                 </a>
               )}
-              {activity.groceries && (
-                <Popover>
-                  <PopoverTrigger render={<Button variant="outline" size="sm" className="relative mt-2 mr-3" />}>
-                    Grocery list
-                  </PopoverTrigger>
-                  <PopoverContent>
-                    <PopoverTitle>Grocery list</PopoverTitle>
-                    {activity.groceries.map(({ recipe, items }) => (
-                      <section key={recipe}>
-                        <h3 className="mb-1 font-semibold">{recipe}</h3>
-                        <ul className="list-disc space-y-1 pl-5">
-                          {items.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </section>
-                    ))}
-                  </PopoverContent>
-                </Popover>
-              )}
               {activity.link && (
                 <a
                   href={activity.link}
@@ -164,6 +143,26 @@ export function ItineraryView() {
                   <ExternalLink className="size-3.5" aria-hidden />
                   <span className="sr-only">for {activity.venue}</span>
                 </a>
+              )}
+              {activity.groceries && (
+                // "relative" keeps it tappable above the card's map button
+                <Accordion className="relative mt-2 border-t">
+                  <AccordionItem value="groceries">
+                    <AccordionTrigger>Grocery list</AccordionTrigger>
+                    <AccordionContent>
+                      {activity.groceries.map(({ recipe, items }) => (
+                        <section key={recipe} className="mb-2">
+                          <h3 className="mb-1 font-semibold">{recipe}</h3>
+                          <ul className="list-disc space-y-1 pl-5">
+                            {items.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </section>
+                      ))}
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               )}
             </li>
             )}

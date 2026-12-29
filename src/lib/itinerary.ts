@@ -8,7 +8,7 @@ export type Activity = {
   stay?: boolean;
   // A meal: a shorter card with no number, venue or pin
   meal?: boolean;
-  // Shown by the card's "Grocery list" button
+  // Shown in the card's "Grocery list" accordion
   groceries?: { recipe: string; items: string[] }[];
   // Heading the card sits under. Keep cards with the same day next to each other.
   day?: "Friday" | "Saturday" | "Sunday" | "All weekend" | "Extra activities?";

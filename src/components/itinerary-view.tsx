@@ -3,6 +3,8 @@
 import { Fragment, useState } from "react";
 import { Beer, ExternalLink, Utensils } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@/components/ui/popover";
 import VenueMap from "@/components/venue-map";
 import { activities, type Activity } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
@@ -102,6 +104,23 @@ export function ItineraryView() {
                   <Utensils aria-hidden className="size-4" />
                   {activity.title}
                 </p>
+                {activity.groceries && (
+                  <Popover>
+                    <PopoverTrigger
+                      render={<Button variant="outline" size="sm" className="ml-auto border-stone-700/50 bg-transparent text-stone-900 dark:border-stone-700/50 dark:bg-transparent dark:text-stone-900" />}
+                    >
+                      Grocery list
+                    </PopoverTrigger>
+                    <PopoverContent>
+                      <PopoverTitle>Breakfast sandwiches</PopoverTitle>
+                      <ul className="list-disc space-y-1 pl-5">
+                        {activity.groceries.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </PopoverContent>
+                  </Popover>
+                )}
                 <BookedBadge
                   booked={activity.booked}
                   className={activity.booked ? "dark:border-green-800 dark:text-green-900" : "border-stone-700/50 text-stone-800 dark:border-stone-700/50 dark:text-stone-800"}

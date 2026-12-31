@@ -98,7 +98,7 @@ export function ItineraryView() {
               </li>
             )}
             {activity.meal ? (
-              <li className={cn(card, "flex items-center justify-between gap-2 border-dashed border-amber-800/50 bg-[#e3c9a0] py-2 text-stone-900 shadow-none hover:bg-[#e3c9a0] dark:border-amber-800/60 dark:bg-[#d2b48c] dark:hover:bg-[#d2b48c]")}>
+              <li className={cn(card, "flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-dashed border-amber-800/50 bg-[#e3c9a0] py-2 text-stone-900 shadow-none hover:bg-[#e3c9a0] dark:border-amber-800/60 dark:bg-[#d2b48c] dark:hover:bg-[#d2b48c]")}>
                 <p className="flex items-center gap-2 font-serif font-semibold">
                   <Utensils aria-hidden className="size-4" />
                   {activity.title}
@@ -107,6 +107,21 @@ export function ItineraryView() {
                   booked={activity.booked}
                   className={activity.booked ? "dark:border-green-800 dark:text-green-900" : "border-stone-700/50 text-stone-800 dark:border-stone-700/50 dark:text-stone-800"}
                 />
+                {activity.restaurant && (
+                  <p className="w-full text-sm">
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${activity.restaurant.name}, ${activity.restaurant.address}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 py-1 font-medium underline underline-offset-4"
+                    >
+                      {activity.restaurant.name}
+                      <ExternalLink className="size-3.5" aria-hidden />
+                      <span className="sr-only">on Google Maps</span>
+                    </a>
+                    <span className="block">{activity.restaurant.price}</span>
+                  </p>
+                )}
               </li>
             ) : (
             <li className={cn(card, "relative", selected === i && chosen, activity.stay && "border-blue-600 dark:border-blue-500")}>

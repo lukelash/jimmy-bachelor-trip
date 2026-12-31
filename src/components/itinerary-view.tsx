@@ -120,6 +120,17 @@ export function ItineraryView() {
                       <span className="sr-only">on Google Maps</span>
                     </a>
                     <span className="block">{activity.restaurant.price}</span>
+                    {activity.restaurant.website && (
+                      <a
+                        href={activity.restaurant.website.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 py-1 underline underline-offset-4"
+                      >
+                        {activity.restaurant.website.label}
+                        <ExternalLink className="size-3.5" aria-hidden />
+                      </a>
+                    )}
                   </p>
                 )}
               </li>

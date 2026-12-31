@@ -9,7 +9,7 @@ export type Activity = {
   // A meal: a shorter card with no number, venue or pin
   meal?: boolean;
   // Where a meal is planned; price is an estimate per person
-  restaurant?: { name: string; price: string; address: string };
+  restaurant?: { name: string; price: string; address: string; website?: { label: string; url: string } };
   // Shown in the card's "Grocery list" accordion
   groceries?: { recipe: string; items: string[] }[];
   // Heading the card sits under. Keep cards with the same day next to each other.
@@ -42,7 +42,7 @@ const groceries = [
 
 export const activities: Activity[] = [
   { stay: true, title: "Airbnb", venue: "Courtyard and arcade home", address: "2979 North Bremen Street, Milwaukee, WI 53212, United States", link: "https://www.airbnb.com/rooms/1394916811179419107", lat: 43.0728, lng: -87.90055, booked: true, groceries },
-  { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false, restaurant: { name: "Lakefront Brewery Fish Fry", price: "$30-45/person", address: "1872 N Commerce St, Milwaukee, WI 53212" } },
+  { day: "Friday", meal: true, title: "Dinner", venue: "", booked: false, restaurant: { name: "Lakefront Brewery Fish Fry", price: "$30-45/person", address: "1872 N Commerce St, Milwaukee, WI 53212", website: { label: "Fish fry page", url: "https://lakefrontbrewery.com/beer-hall/food#friday-fish-fry" } } },
   { day: "Friday", title: "Bar night", venue: "Brady Street or Bay View", booked: false },
   { day: "Saturday", meal: true, title: "Breakfast", venue: "", booked: false, restaurant: { name: "Uncle Wolfie's Breakfast Tavern", price: "$25-35/person", address: "234 E Vine St, Milwaukee, WI 53212" } },
   { day: "Saturday", title: "St. Patrick's parade and drinks", venue: "Parade start, downtown Milwaukee", link: "https://saintpatricksparade.org/parade-route", address: "W Wisconsin Ave & N Dr Martin Luther King Jr Dr, Milwaukee, WI", lat: 43.0389, lng: -87.9166, booked: false },

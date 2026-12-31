@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type * as Leaflet from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { cn } from "@/lib/utils";
 
 // Esri satellite imagery plus its road and place-name overlays (no API key)
 const esri = "https://server.arcgisonline.com/ArcGIS/rest/services";
@@ -23,10 +24,15 @@ export type Pin = {
   // The place we stay gets its own color and a house instead of a number
   stay?: boolean;
   label?: string;
+  // Restaurants get their own color and a fork instead of a number
+  meal?: boolean;
 };
 
 const house =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>';
+
+const fork =
+  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M20 15V2a5 5 0 0 0-4 5v6a2 2 0 0 0 2 2h2Zm0 0v7"/></svg>';
 
 // Nudges pins that would overlap at this zoom level apart, so every number stays readable.
 // Returns each pin's shift in pixels from its true position.
@@ -96,8 +102,8 @@ export default function VenueMap({ pins, zoom = 16, selected, onSelect }: Props)
     const { L, map } = leaflet;
     const pin = (i: number, x = 0, y = 0) =>
       L.divIcon({
-        className: pins[i].stay ? "venue-pin is-stay" : "venue-pin",
-        html: `<span>${pins[i].stay ? house : (pins[i].label ?? pins[i].index + 1)}</span>`,
+        className: cn("venue-pin", pins[i].stay && "is-stay", pins[i].meal && "is-meal"),
+        html: `<span>${pins[i].stay ? house : pins[i].meal ? fork : (pins[i].label ?? pins[i].index + 1)}</span>`,
         iconSize: [pinSize, pinSize],
         iconAnchor: [pinSize / 2 - x, pinSize / 2 - y],
       });

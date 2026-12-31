@@ -4,7 +4,7 @@ import { Fragment, useState } from "react";
 import { Beer, ExternalLink, Utensils } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import VenueMap from "@/components/venue-map";
+import VenueMap, { type Pin } from "@/components/venue-map";
 import { activities, type Activity } from "@/lib/itinerary";
 import { cn } from "@/lib/utils";
 
@@ -13,12 +13,12 @@ const numbered = ({ stay, meal }: Activity) => !stay && !meal;
 const numbers = activities.map((activity, i) =>
   numbered(activity) ? activities.slice(0, i + 1).filter(numbered).length : undefined,
 );
-// Venues with a location
-const pins = activities.flatMap(({ venue, lat, lng, stay }, index) =>
-  lat === undefined || lng === undefined
-    ? []
-    : [{ name: venue, lat, lng, index, stay, label: numbers[index]?.toString() }],
-);
+// Venues and restaurants with a location
+const pins = activities.flatMap<Pin>(({ venue, lat, lng, stay, restaurant }, index) => {
+  if (restaurant) return [{ name: restaurant.name, lat: restaurant.lat, lng: restaurant.lng, index, meal: true }];
+  if (lat === undefined || lng === undefined) return [];
+  return [{ name: venue, lat, lng, index, stay, label: numbers[index]?.toString() }];
+});
 
 const card =
   "w-full rounded-xl border-2 border-amber-700/30 bg-amber-50/95 p-4 text-left shadow-md transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-stone-900/90 dark:hover:bg-stone-800";
@@ -98,7 +98,17 @@ export function ItineraryView() {
               </li>
             )}
             {activity.meal ? (
-              <li className={cn(card, "flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-dashed border-amber-800/50 bg-[#e3c9a0] py-2 text-stone-900 shadow-none hover:bg-[#e3c9a0] dark:border-amber-800/60 dark:bg-[#d2b48c] dark:hover:bg-[#d2b48c]")}>
+              <li className={cn(card, selected === i && "ring-2 ring-amber-300", "relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-dashed border-amber-800/50 bg-[#e3c9a0] py-2 text-stone-900 shadow-none hover:bg-[#e3c9a0] dark:border-amber-800/60 dark:bg-[#d2b48c] dark:hover:bg-[#d2b48c]")}>
+                {activity.restaurant && (
+                  // Covers the card, so tapping anywhere but a link moves the map
+                  <button
+                    type="button"
+                    onClick={() => setSelected(i)}
+                    aria-pressed={selected === i}
+                    aria-label={`Show ${activity.restaurant.name} on the map`}
+                    className="absolute inset-0 rounded-xl"
+                  />
+                )}
                 <p className="flex items-center gap-2 font-serif font-semibold">
                   <Utensils aria-hidden className="size-4" />
                   {activity.title}
@@ -113,7 +123,7 @@ export function ItineraryView() {
                       href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${activity.restaurant.name}, ${activity.restaurant.address}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 py-1 font-medium underline underline-offset-4"
+                      className="relative inline-flex items-center gap-1 py-1 font-medium underline underline-offset-4"
                     >
                       {activity.restaurant.name}
                       <ExternalLink className="size-3.5" aria-hidden />
@@ -125,7 +135,7 @@ export function ItineraryView() {
                         href={activity.restaurant.website.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 py-1 underline underline-offset-4"
+                        className="relative inline-flex items-center gap-1 py-1 underline underline-offset-4"
                       >
                         {activity.restaurant.website.label}
                         <ExternalLink className="size-3.5" aria-hidden />

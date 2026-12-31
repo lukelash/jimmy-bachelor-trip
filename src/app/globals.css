@@ -181,3 +181,9 @@
   background: #2563eb;
   color: white;
 }
+
+/* Restaurant pins match the tan meal cards until selected */
+.venue-pin.is-meal:not(.is-selected) span {
+  background: #d2b48c;
+  color: #1c1917;
+}
